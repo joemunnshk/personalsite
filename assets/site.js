@@ -45,6 +45,7 @@
     const next = root.dataset.theme === 'light' ? 'dark' : 'light';
     root.dataset.theme = next;
     syncToggle();
+    document.querySelectorAll('meta[name="theme-color"]').forEach((m) => { m.setAttribute('content', next === 'light' ? '#f4f3ee' : '#000000'); m.removeAttribute('media'); });
     try { localStorage.setItem('theme', next); } catch (e) {}
   });
   try {

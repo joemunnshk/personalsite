@@ -527,11 +527,6 @@ dialog.lightbox::backdrop { background: rgba(0, 0, 0, 0.88); backdrop-filter: bl
 .gallery img { height: auto; aspect-ratio: 3 / 4; object-position: center 30%; }
 .twin img { height: auto; aspect-ratio: 3 / 4; object-position: center 30%; }
 
-/* About: portrait sits beside the greeting to save vertical space */
-.about-top { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-bottom: 24px; }
-.about-top .portrait { margin: 0; flex: none; }
-.about-top .portrait img { width: 120px; max-width: 120px; border-radius: 16px; }
-@media (max-width: 420px) { .about-top .portrait img { width: 92px; } }
 
 /* Wanted shelf: same slab tiles, franchise tint, orange "Wanted" label */
 .want-tlou { --slab-tint: linear-gradient(160deg, #2b4a3a, #12221a); }
@@ -545,7 +540,6 @@ dialog.lightbox::backdrop { background: rgba(0, 0, 0, 0.88); backdrop-filter: bl
 .tight main { padding-top: 32px; }
 .tight h2 { margin: 36px 0 12px; }
 .tight .prose p { line-height: 1.6; margin: 0 0 12px; }
-.tight .about-top { margin-bottom: 16px; }
 
 /* Photo inside a slab tile */
 .slab-photo { flex: 1; min-height: 0; display: grid; place-items: center; border-radius: 8px; overflow: hidden; background: rgba(0,0,0,.35); border: 1px solid rgba(255,255,255,.08); }
@@ -637,12 +631,6 @@ dialog.lightbox::backdrop { background: rgba(0, 0, 0, 0.88); backdrop-filter: bl
 .now-tag { display: inline-block; margin-right: 6px; font-size: 12px; font-weight: 600; color: var(--accent); text-transform: uppercase; letter-spacing: .04em; }
 .want-cta { margin-top: 6px; font-size: 12px; color: var(--muted); }
 .want-cta a { color: var(--accent); font-weight: 600; }
-/* Home avatar shares the About photo filter; tap to cycle */
-.avatar[data-filters] { position: relative; cursor: pointer; }
-.avatar[data-filters] canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-.avatar[data-filters] canvas.pixel { image-rendering: pixelated; }
-.avatar[data-filters] canvas[hidden] { display: none; }
-.avatar[data-filters]:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 /* Galleries: centre a short last row instead of leaving a gap */
 .gallery { grid-template-columns: repeat(6, 1fr); }
 .gallery > * { grid-column: span 2; }
@@ -668,3 +656,6 @@ dialog.lightbox::backdrop { background: rgba(0, 0, 0, 0.88); backdrop-filter: bl
 @media (prefers-reduced-motion: reduce) { .firefly, .coin { display: none; } }
 
 .hello + .prose { margin-top: 24px; }
+
+/* Carousel captions: two lines instead of cutting names off */
+.carousel .item .name { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; }
