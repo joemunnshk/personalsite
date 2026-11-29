@@ -383,3 +383,53 @@ footer a { color: var(--muted); }
 .timeline.logos li.now > .logo { box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--pop); }
 .row.with-logo { justify-content: flex-start; }
 .row.with-logo > div:nth-child(2) { flex: 1; }
+
+/* ---------- About (Paul-style) ---------- */
+.hello h1 { font-size: 44px; font-weight: 400; letter-spacing: -0.01em; margin: 0; }
+.hello p { font-size: 18px; color: var(--muted); margin: 4px 0 0; }
+.portrait { margin: 28px 0 28px; }
+.portrait img { width: 100%; max-width: 420px; aspect-ratio: 1; object-fit: cover; border-radius: 20px; border: 1px solid var(--border); box-shadow: var(--shadow); }
+.portrait figcaption { font: 12px "JetBrains Mono", monospace; color: var(--muted); margin-top: 8px; }
+.prose p { font-size: 17px; line-height: 1.7; }
+.prose a { color: var(--text); text-decoration-color: var(--pop); text-decoration-thickness: 2px; }
+code.handle { font: 600 14px "JetBrains Mono", monospace; background: var(--accent-soft); color: var(--text); padding: 2px 6px; border-radius: 6px; }
+.cv { list-style: none; margin: 0; padding: 0; }
+.cv li { display: flex; align-items: center; gap: 10px; padding: 9px 0; font-size: 15px; }
+.cv .co { font-weight: 600; color: var(--text); white-space: nowrap; }
+.cv .co a { text-decoration: none; }
+.cv .role { color: var(--muted); flex: 1; min-width: 0; }
+.cv .yrs { color: var(--muted); font-size: 13px; white-space: nowrap; }
+.logo.sm { width: 24px; height: 24px; border-radius: 6px; font-size: 9px; }
+@media (max-width: 520px) {
+  .cv li { flex-wrap: wrap; row-gap: 0; }
+  .cv .role { flex-basis: calc(100% - 34px); margin-left: 34px; order: 3; font-size: 14px; }
+  .cv .yrs { margin-left: auto; }
+}
+.dash { list-style: none; padding: 0; margin: 0; }
+.dash li { padding: 6px 0 6px 24px; position: relative; font-size: 17px; color: var(--text-2); }
+.dash li::before { content: "–"; position: absolute; left: 0; color: var(--muted); }
+.dash a { color: var(--text); text-decoration-color: var(--pop); text-decoration-thickness: 2px; }
+
+/* ---------- Collectibles, gear-style shelves ---------- */
+.hero-cap span { color: var(--text-2); text-decoration: underline; text-decoration-color: var(--border); text-underline-offset: 3px; }
+.shelf { margin-top: 48px; }
+.shelf-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+.shelf-head h2 { margin: 0; }
+.arrows { display: flex; gap: 4px; }
+.arrows button {
+  width: 32px; height: 32px; border-radius: 50%; cursor: pointer;
+  background: var(--surface); border: 1px solid var(--border); color: var(--text-2);
+  font: 400 18px/1 "Inter", sans-serif; display: grid; place-items: center; transition: all .2s;
+}
+.arrows button:hover:not(:disabled) { border-color: var(--pop); color: var(--text); }
+.arrows button:disabled { opacity: .35; cursor: default; }
+.carousel {
+  display: grid; grid-auto-flow: column; grid-auto-columns: 176px; gap: 16px;
+  overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth;
+  padding-bottom: 8px; scrollbar-width: none;
+}
+.carousel::-webkit-scrollbar { display: none; }
+.carousel .item { scroll-snap-align: start; }
+.carousel .item .img { aspect-ratio: 1; }
+.carousel .item .name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 520px) { .carousel { grid-auto-columns: 148px; gap: 12px; } }

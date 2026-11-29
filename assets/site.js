@@ -2,13 +2,14 @@
 (function () {
   const ICONS = {
     home: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>',
+    about: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg>',
     career: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg>',
     collectibles: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="3" width="13" height="17" rx="2"/><path d="M4 6.5v12A2.5 2.5 0 0 0 6.5 21H15"/><path d="m12.5 8 1 2 2.2.3-1.6 1.5.4 2.2-2-1-2 1 .4-2.2L9.3 10.3l2.2-.3z"/></svg>',
     pets: '<svg viewBox="0 0 24 24" fill="currentColor"><ellipse cx="6" cy="10" rx="2" ry="2.6"/><ellipse cx="18" cy="10" rx="2" ry="2.6"/><ellipse cx="9.3" cy="5.6" rx="2" ry="2.6"/><ellipse cx="14.7" cy="5.6" rx="2" ry="2.6"/><path d="M12 11c-2.6 0-5.5 3.6-5.5 6.3C6.5 19.4 8 20.5 9.7 20c1-.3 1.6-.5 2.3-.5s1.3.2 2.3.5c1.7.5 3.2-.6 3.2-2.7C17.5 14.6 14.6 11 12 11z"/></svg>',
   };
   const PAGES = [
     ['home', 'Home', 'index.html'],
-    ['career', 'Career', 'career.html'],
+    ['about', 'About', 'about.html'],
     ['collectibles', 'Collectibles', 'collectibles.html'],
     ['pets', 'Pets', 'pets.html'],
   ];
@@ -70,4 +71,20 @@
       });
     });
   }
+  // Gear-style carousels
+  document.querySelectorAll('.shelf').forEach((shelf) => {
+    const track = shelf.querySelector('.carousel');
+    const btns = shelf.querySelectorAll('.arrows button');
+    if (!track || !btns.length) return;
+    const update = () => {
+      btns[0].disabled = track.scrollLeft <= 2;
+      btns[1].disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 2;
+    };
+    btns.forEach((b) => b.addEventListener('click', () => {
+      track.scrollBy({ left: Number(b.dataset.dir) * track.clientWidth * 0.8, behavior: 'smooth' });
+    }));
+    track.addEventListener('scroll', update, { passive: true });
+    addEventListener('resize', update);
+    update();
+  });
 })();

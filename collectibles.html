@@ -25,23 +25,17 @@
 </svg>
 <main class="wide">
   <p class="eyebrow">Collectibles</p>
-  <h1>The shelf</h1>
+  <h1>Collectibles</h1>
   <p class="lede">I collect The Last of Us and Uncharted: sealed games graded WATA 9.8 A+, first-print comics graded CGC 9.8, and the rare trading cards these characters have appeared on. I'm especially into fictional rookie cards, the first card a video game character ever appeared on.</p>
 
   <!-- Replace with a photo of the shelf: <div class="hero-shot"><img src="assets/img/shelf.jpg" alt="My collection"></div> -->
   <div class="hero-shot">Shelf photo goes here</div>
+  <p class="caption hero-cap">WATA 9.8 A+ sealed games, CGC 9.8 first-print comics, <span>Joel's Watch</span> and <span>Drake's Watch</span>.</p>
 
-  <div class="filters" role="group" aria-label="Filter by section">
-    <button aria-pressed="true" data-filter="all">All</button>
-    <button aria-pressed="false" data-filter="tlou">The Last of Us</button>
-    <button aria-pressed="false" data-filter="uncharted">Uncharted</button>
-    <button aria-pressed="false" data-filter="frc">Cards</button>
-    <button aria-pressed="false" data-filter="wanted">Wanted</button>
-  </div>
 
-  <section data-franchise="tlou">
-    <h2>The Last of Us <span class="count">7 items</span></h2>
-    <div class="grid">
+  <section class="shelf" data-franchise="tlou">
+    <div class="shelf-head"><h2>The Last of Us <span class="count">7 items</span></h2><div class="arrows"><button type="button" data-dir="-1" aria-label="Scroll left">‹</button><button type="button" data-dir="1" aria-label="Scroll right">›</button></div></div>
+    <div class="carousel">
       <div class="item"><div class="img"><span class="grade">WATA 9.8 A+</span><svg class="ph" width="36" height="36"><use href="#i-game"/></svg></div>
         <div class="cat">Sealed game</div><div class="name">The Last of Us, Foster City print</div></div>
       <div class="item"><div class="img"><span class="grade">WATA 9.8 A+</span><svg class="ph" width="36" height="36"><use href="#i-game"/></svg></div>
@@ -59,9 +53,9 @@
     </div>
   </section>
 
-  <section data-franchise="uncharted">
-    <h2>Uncharted <span class="count">12 items</span></h2>
-    <div class="grid">
+  <section class="shelf" data-franchise="uncharted">
+    <div class="shelf-head"><h2>Uncharted <span class="count">12 items</span></h2><div class="arrows"><button type="button" data-dir="-1" aria-label="Scroll left">‹</button><button type="button" data-dir="1" aria-label="Scroll right">›</button></div></div>
+    <div class="carousel">
       <div class="item"><div class="img"><span class="grade">WATA 9.8 A+</span><svg class="ph" width="36" height="36"><use href="#i-game"/></svg></div>
         <div class="cat">Sealed game</div><div class="name">Uncharted: Drake&#x27;s Fortune</div></div>
       <div class="item"><div class="img"><span class="grade">WATA 9.8 A+</span><svg class="ph" width="36" height="36"><use href="#i-game"/></svg></div>
@@ -89,10 +83,10 @@
     </div>
   </section>
 
-  <section data-franchise="frc">
-    <h2>Cards &amp; fictional rookies <span class="count">6 sets</span></h2>
+  <section class="shelf" data-franchise="frc">
+    <div class="shelf-head"><h2>Cards &amp; fictional rookies <span class="count">6 sets</span></h2><div class="arrows"><button type="button" data-dir="-1" aria-label="Scroll left">‹</button><button type="button" data-dir="1" aria-label="Scroll right">›</button></div></div>
     <p class="section-note">Very few trading cards exist for these characters, and no public checklist covers most of them. That's what makes them fun to hunt.</p>
-    <div class="grid">
+    <div class="carousel">
       <div class="item"><div class="img"><span class="grade">PSX</span><svg class="ph" width="36" height="36"><use href="#i-card"/></svg></div>
         <div class="cat">Uncharted · 2015</div><div class="name">PlayStation Experience 2015 (×2)</div></div>
       <div class="item"><div class="img"><span class="grade">PSX</span><svg class="ph" width="36" height="36"><use href="#i-card"/></svg></div>
@@ -108,7 +102,7 @@
     </div>
   </section>
 
-  <section data-franchise="wanted">
+  <section class="shelf" data-franchise="wanted">
     <h2>Wanted <span class="count">7</span></h2>
     <p class="section-note">Still hunting. If you have one, get in touch.</p>
     <ul class="rows">
