@@ -87,4 +87,52 @@
     addEventListener('resize', update);
     update();
   });
+  // Lightbox for photos: click any gallery/pet photo to see it large.
+  (function () {
+    const groups = [...document.querySelectorAll('.gallery, .pet .photo, .twins')];
+    if (!groups.length || !window.HTMLDialogElement) return;
+    const dlg = document.createElement('dialog');
+    dlg.className = 'lightbox';
+    dlg.innerHTML = '<div class="stage"><img alt=""></div><p class="cap"></p>' +
+      '<button class="close" type="button" aria-label="Close">✕</button>' +
+      '<button class="prev" type="button" aria-label="Previous photo">‹</button>' +
+      '<button class="next" type="button" aria-label="Next photo">›</button>';
+    document.body.append(dlg);
+    const big = dlg.querySelector('img'), cap = dlg.querySelector('.cap');
+    let list = [], idx = 0;
+    const full = (src) => src.replace('/thumbs/', '/');
+    const show = () => {
+      const im = list[idx];
+      big.src = full(im.getAttribute('src'));
+      big.alt = im.alt; cap.textContent = im.alt;
+      const multi = list.length > 1;
+      dlg.querySelector('.prev').hidden = !multi;
+      dlg.querySelector('.next').hidden = !multi;
+    };
+    const step = (d) => { idx = (idx + d + list.length) % list.length; show(); };
+    groups.forEach((g) => {
+      const imgs = [...g.querySelectorAll('img')];
+      imgs.forEach((im, i) => {
+        im.classList.add('zoomable');
+        im.tabIndex = 0;
+        im.setAttribute('role', 'button');
+        const open = () => { list = g.classList.contains('photo') ? [im] : imgs; idx = list.indexOf(im); show(); dlg.showModal(); };
+        im.addEventListener('click', open);
+        im.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
+      });
+    });
+    dlg.querySelector('.close').addEventListener('click', () => dlg.close());
+    dlg.querySelector('.prev').addEventListener('click', () => step(-1));
+    dlg.querySelector('.next').addEventListener('click', () => step(1));
+    dlg.addEventListener('click', (e) => { if (e.target === dlg || e.target.classList.contains('stage')) dlg.close(); });
+    dlg.addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft') step(-1); if (e.key === 'ArrowRight') step(1); });
+    // Swipe on phones
+    let x0 = null;
+    dlg.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+    dlg.addEventListener('touchend', (e) => {
+      if (x0 === null) return;
+      const dx = e.changedTouches[0].clientX - x0; x0 = null;
+      if (Math.abs(dx) > 50 && list.length > 1) step(dx < 0 ? 1 : -1);
+    });
+  })();
 })();
