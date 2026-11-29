@@ -30,7 +30,7 @@
   document.body.prepend(header);
 
   const footer = document.createElement('footer');
-  footer.innerHTML = `Handmade (and vibecoded) by Joe Munns in Hong Kong · ${new Date().getFullYear()} · <a href="https://www.linkedin.com/in/joe-munns/">LinkedIn</a>`;
+  footer.innerHTML = `Handmade (and vibecoded) by Joe Munns in Hong Kong · ${new Date().getFullYear()} · <a href="https://x.com/joemunnshk">X</a> · <a href="https://www.instagram.com/joemunnshk/">Instagram</a> · <a href="https://www.linkedin.com/in/joe-munns/">LinkedIn</a>`;
   document.body.append(footer);
 
   // Theme: saved choice wins, else follow the OS.
