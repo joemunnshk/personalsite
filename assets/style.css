@@ -643,3 +643,8 @@ dialog.lightbox::backdrop { background: rgba(0, 0, 0, 0.88); backdrop-filter: bl
 .avatar[data-filters] canvas.pixel { image-rendering: pixelated; }
 .avatar[data-filters] canvas[hidden] { display: none; }
 .avatar[data-filters]:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+/* Galleries: centre a short last row instead of leaving a gap */
+.gallery { grid-template-columns: repeat(6, 1fr); }
+.gallery > * { grid-column: span 2; }
+.gallery > :nth-child(3n+1):nth-last-child(2) { grid-column: 2 / span 2; }
+.gallery > :nth-child(3n+1):last-child { grid-column: 3 / span 2; }
