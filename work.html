@@ -19,10 +19,9 @@
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#f4f3ee" media="(prefers-color-scheme: light)">
 <script>(function(){try{var t=localStorage.getItem('theme');document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}catch(e){document.documentElement.dataset.theme='dark'}})();</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=202611292337">
+<link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/style.css?v=202611292357">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
@@ -35,6 +34,13 @@
     <h1 class="serif">Work</h1>
     <p>VP at Collector Crypt.</p>
   </header>
+
+  <ul class="stats">
+    <li><b>$2B+</b><span>packs GMV</span></li>
+    <li><b>50+</b><span>Packs API integrations</span></li>
+    <li><b>#1</b><span>first employee at Collector Crypt</span></li>
+    <li><b>15+</b><span>years in collectibles</span></li>
+  </ul>
 
   <div class="prose">
     <p>I've been in collectibles for more than 15 years: first as a player, then as a trading card reseller, and now as an operator. I care about the story behind a collectible as much as its grade.</p>
@@ -49,7 +55,7 @@
     <a class="cta-btn" href="mailto:joe@collectorcrypt.com?subject=Packs%20API">joe@collectorcrypt.com</a>
   </aside>
 
-  <h2>Career</h2>
+  <div class="career-head"><h2>Career</h2><a class="cv-btn" href="assets/joe-munns-cv.pdf" download>Download CV (PDF)</a></div>
   <ul class="cv">
     <li><span class="logo sm"><img src="assets/img/logos/collectorcrypt.png" alt="" width="24" height="24"></span><span class="co"><a href="https://collectorcrypt.com">Collector Crypt</a></span><span class="role">VP</span><span class="yrs mono">2023–</span></li>
     <li><span class="logo sm"><img src="assets/img/logos/4nation.png" alt="" width="24" height="24"></span><span class="co">4nationgames</span><span class="role">Founder</span><span class="yrs mono">2017–</span></li>
@@ -72,6 +78,6 @@
     <li>Instagram: <a href="https://www.instagram.com/joemunnshk/">@joemunnshk</a></li>
   </ul>
 </main>
-<script src="assets/site.js?v=202611292337"></script>
+<script src="assets/site.js?v=202611292357"></script>
 </body>
 </html>

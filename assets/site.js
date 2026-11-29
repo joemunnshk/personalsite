@@ -182,6 +182,18 @@
       setTimeout(() => { layer.remove(); toast.remove(); busy = false; }, 8000);
     }
   })();
+  // Collectibles jump links: highlight the section you're reading.
+  const jump = document.querySelector('.jump');
+  if (jump && 'IntersectionObserver' in window) {
+    const links = [...jump.querySelectorAll('a')];
+    const secs = links.map((a) => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+    const mark = () => {
+      let cur = null;
+      secs.forEach((s) => { if (s.getBoundingClientRect().top < innerHeight * 0.35) cur = s; });
+      links.forEach((a) => a.setAttribute('aria-current', cur && a.getAttribute('href') === '#' + cur.id ? 'true' : 'false'));
+    };
+    addEventListener('scroll', mark, { passive: true }); mark();
+  }
   // Wanted tiles: one-tap message with the item already written in.
   document.querySelectorAll('.item.want-tlou, .item.want-uncharted').forEach((it) => {
     const name = it.querySelector('.name')?.textContent.trim();
