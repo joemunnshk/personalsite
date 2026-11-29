@@ -1,5 +1,6 @@
 /* Joe Munns — personal site
-   Layout inspired by paulstamatiou.com, colours from Collector Crypt. */
+   Layout inspired by paulstamatiou.com, colours from Collector Crypt:
+   black and white, with the logo's blue -> cream -> orange gradient. */
 
 :root {
   --bg: #000000;
@@ -10,16 +11,18 @@
   --text: #ffffff;
   --text-2: #b8b8bd;
   --muted: #9f9fa8;
-  --accent: #2ef098;      /* Collector Crypt green */
+  --accent: #4d8dff;      /* Collector Crypt blue (logo, left) */
   --accent-ink: #000000;
-  --accent-soft: rgba(46, 240, 152, 0.12);
-  --warm: #ff9d1c;        /* Collector Crypt orange */
-  --warm-soft: rgba(255, 157, 28, 0.12);
+  --accent-soft: rgba(77, 141, 255, 0.12);
+  --warm: #ff7c01;        /* Collector Crypt orange (logo, right) */
+  --warm-soft: rgba(255, 124, 1, 0.12);
+  --cream: #e6d6a8;
+  --grad: linear-gradient(90deg, #0a5bd0, #8fbff0 30%, #e6d6a8 50%, #f1b862 65%, #ff7c01 82%, #d01a0e);
   --nav-bg: #1b1b1d;
   --nav-active: #ffffff;
   --nav-active-ink: #000000;
   --shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
-  --glow: radial-gradient(120% 80% at 50% 0%, rgba(46, 240, 152, 0.10) 0%, rgba(46, 240, 152, 0) 60%);
+  --glow: radial-gradient(70% 60% at 20% 0%, rgba(10, 91, 208, 0.16) 0%, rgba(10, 91, 208, 0) 70%), radial-gradient(70% 60% at 80% 0%, rgba(255, 124, 1, 0.10) 0%, rgba(255, 124, 1, 0) 70%);
   color-scheme: dark;
 }
 
@@ -32,16 +35,16 @@
   --text: #0e0e0f;
   --text-2: #36363b;
   --muted: #6b6b72;
-  --accent: #087a48;        /* readable green for text and links */
-  --accent-ink: #000000;
-  --accent-soft: rgba(46, 240, 152, 0.22);
-  --warm: #b35f00;
-  --warm-soft: rgba(255, 157, 28, 0.18);
+  --accent: #0a5bd0;        /* readable CC blue for text and links */
+  --accent-ink: #ffffff;
+  --accent-soft: rgba(10, 91, 208, 0.10);
+  --warm: #c25400;
+  --warm-soft: rgba(255, 124, 1, 0.14);
   --nav-bg: #ffffff;
   --nav-active: #0e0e0f;
-  --nav-active-ink: #2ef098;
+  --nav-active-ink: #ffffff;
   --shadow: 0 1px 2px rgba(20, 20, 10, 0.06), 0 4px 14px -6px rgba(20, 20, 10, 0.10);
-  --glow: radial-gradient(120% 70% at 50% 0%, rgba(46, 240, 152, 0.16) 0%, rgba(46, 240, 152, 0) 55%);
+  --glow: radial-gradient(70% 60% at 20% 0%, rgba(10, 91, 208, 0.10) 0%, rgba(10, 91, 208, 0) 70%), radial-gradient(70% 60% at 80% 0%, rgba(255, 124, 1, 0.10) 0%, rgba(255, 124, 1, 0) 70%);
   color-scheme: light;
 }
 
@@ -137,10 +140,10 @@ p { color: var(--text-2); margin: 0 0 16px; }
 .intro { display: flex; flex-direction: column; gap: 20px; }
 .avatar {
   width: 88px; height: 88px; border-radius: 24px; overflow: hidden;
-  background: linear-gradient(135deg, var(--accent) 0%, #0a4d31 100%);
+  background: var(--grad);
   display: grid; place-items: center;
   color: #000; font-weight: 700; font-size: 30px; letter-spacing: -0.03em;
-  box-shadow: 0 0 0 1px var(--border), 0 10px 30px -10px rgba(46, 240, 152, .45);
+  box-shadow: 0 0 0 1px var(--border), 0 10px 30px -10px rgba(10, 91, 208, .45);
 }
 .avatar img { width: 100%; height: 100%; object-fit: cover; }
 .oneliner {
@@ -305,7 +308,7 @@ footer a { color: var(--muted); }
 .pet .photo img { object-position: center; }
 
 /* ---------- Brand pops that stay the same in both themes ---------- */
-:root { --pop: #2ef098; --pop-ink: #000000; --slab: #0e0e0f; }
+:root { --pop: #ff7c01; --pop-ink: #000000; --slab: #0e0e0f; }
 .filters button[aria-pressed="true"] { background: var(--pop); color: var(--pop-ink); border-color: var(--pop); }
 .tabs button[aria-selected="true"] { border-color: var(--pop); }
 .item .grade { background: var(--slab); color: var(--pop); border-color: var(--slab); }
@@ -477,7 +480,7 @@ code.handle { font: 600 14px "JetBrains Mono", monospace; background: var(--acce
   font-size: 11px; line-height: 1; border: 1px solid rgba(255,255,255,.08);
 }
 .slab-label b { font-weight: 600; letter-spacing: .02em; }
-.slab-label i { width: 14px; height: 8px; border-radius: 2px; background: repeating-linear-gradient(90deg, rgba(46,240,152,.8) 0 1px, transparent 1px 3px); }
+.slab-label i { width: 14px; height: 8px; border-radius: 2px; background: repeating-linear-gradient(90deg, rgba(241,184,98,.85) 0 1px, transparent 1px 3px); }
 .slab-mark {
   flex: 1; display: grid; place-items: center; text-align: center;
   border-radius: 8px; padding: 10px;
@@ -512,7 +515,7 @@ code.handle { font: 600 14px "JetBrains Mono", monospace; background: var(--acce
 .want-uncharted { --slab-tint: linear-gradient(160deg, #6b4520, #2a1a0c); }
 :root[data-theme="light"] .want-tlou { --slab-tint: linear-gradient(160deg, #3d6b53, #1f3a2c); }
 :root[data-theme="light"] .want-uncharted { --slab-tint: linear-gradient(160deg, #8a5a2b, #4a2e14); }
-.slab.want .slab-label b { color: #ff9d1c; }
+.slab.want .slab-label b { color: #ff7c01; }
 .slab.want { outline: 1px dashed rgba(255,157,28,.45); outline-offset: -1px; }
 
 /* About: tighter rhythm */
@@ -596,7 +599,7 @@ code.handle { font: 600 14px "JetBrains Mono", monospace; background: var(--acce
 .filter-bar button { width: 30px; height: 30px; border-radius: 50%; padding: 0; cursor: pointer; border: 2px solid rgba(255,255,255,.25); background-size: cover; background-position: center; box-shadow: 0 1px 6px rgba(0,0,0,.4); transition: transform .15s, border-color .15s; }
 .filter-bar button:hover { transform: scale(1.08); }
 .filter-bar button[aria-checked="true"] { border-color: #fff; box-shadow: 0 0 0 2px rgba(0,0,0,.5), 0 1px 6px rgba(0,0,0,.4); }
-.filter-bar button:focus-visible { outline: 2px solid var(--accent, #2ef098); outline-offset: 2px; }
+.filter-bar button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .filter-name { margin-left: 6px; font: 600 15px "JetBrains Mono", monospace; color: #fff; text-shadow: 0 1px 4px rgba(0,0,0,.7); }
 @media (max-width: 520px) {
   .portrait.big .frame { border-radius: 16px; }
@@ -682,3 +685,34 @@ main img, .portrait.big .frame { transition: transform .3s ease; }
 #tlou, #uncharted, #wanted { scroll-margin-top: 150px; }
 @media (min-width: 960px) { .jump { top: 16px; } #tlou, #uncharted, #wanted { scroll-margin-top: 80px; } }
 .traits .tick { font-size: 12px; color: var(--muted); white-space: nowrap; }
+
+/* ---------- Collector Crypt brand treatment ----------
+   CC is black and white with the logo gradient as the accent, like their Login button. */
+.slab-label { color: var(--cream); }
+:root[data-theme="light"] .slab-label { color: #f1d9a0; }
+.prose a, .dash a { text-decoration: none; background: var(--grad) left bottom / 100% 2px no-repeat; padding-bottom: 1px; }
+.prose a:hover, .dash a:hover { background-size: 100% 100%; color: #000; }
+.cta-btn { background: #fff; color: #000 !important; border: 2px solid transparent; background: linear-gradient(#fff, #fff) padding-box, var(--grad) border-box; }
+.cta { background: linear-gradient(135deg, var(--accent-soft), transparent 55%, var(--warm-soft)); }
+.jump a[aria-current="true"] { background: var(--nav-active); color: var(--nav-active-ink); }
+.stats b { background: var(--grad); background-size: 400% 100%; background-position: 0 0; -webkit-background-clip: text; background-clip: text; color: transparent; }
+.stats li:nth-child(2) b { background-position: 33% 0; }
+.stats li:nth-child(3) b { background-position: 66% 0; }
+.stats li:nth-child(4) b { background-position: 100% 0; }
+.now { background: linear-gradient(90deg, var(--accent-soft), var(--warm-soft)); }
+.now-tag { color: var(--warm); }
+.tabs button[aria-selected="true"] { border-image: var(--grad) 1; }
+.cv-btn:hover { border-color: var(--warm); }
+
+/* Pets: Special's dated timeline */
+.life { list-style: none; margin: 8px 0 0; padding: 0 0 0 22px; position: relative; }
+.life::before { content: ""; position: absolute; left: 5px; top: 8px; bottom: 8px; width: 2px; border-radius: 2px; background: var(--grad); opacity: .7; }
+.life li { position: relative; padding: 0 0 22px; }
+.life li::before { content: ""; position: absolute; left: -22px; top: 7px; width: 12px; height: 12px; border-radius: 50%; background: var(--bg); border: 2px solid var(--accent); }
+.life li.milestone::before { background: var(--warm); border-color: var(--warm); box-shadow: 0 0 10px var(--warm); }
+.life li.end { padding-bottom: 0; }
+.life time { display: block; font: 600 12px "JetBrains Mono", monospace; color: var(--muted); letter-spacing: .02em; }
+.life p { margin: 2px 0 8px; }
+.life .pics { display: flex; gap: 8px; }
+.life .pics img { width: 150px; height: auto; aspect-ratio: 3 / 4; object-fit: cover; object-position: center 30%; border-radius: 12px; border: 1px solid var(--border); touch-action: manipulation; }
+@media (max-width: 520px) { .life .pics img { width: calc(50% - 4px); } }
