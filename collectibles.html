@@ -13,75 +13,112 @@
 </head>
 <body data-page="collectibles">
 <!--
-  HOW TO ADD AN ITEM
-  Copy any <a class="item"> block below. Put the photo in assets/img/ and
-  replace the <svg class="ph"> with <img src="assets/img/your-file.jpg" alt="...">.
-  The little badge (class="grade") is optional: delete it for ungraded items.
+  Generated layout. To add a photo to an item, replace its <svg class="ph">…</svg>
+  with <img src="assets/img/your-file.jpg" alt="…">. The grade badge is optional.
 -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-game" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-comic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h8M8 15h5"/></symbol>
+  <symbol id="i-watch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="6"/><path d="M9 3h6M9 21h6M12 9v3l2 1"/></symbol>
+  <symbol id="i-card" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M8 17c1-2 2.5-3 4-3s3 1 4 3"/></symbol>
+  <symbol id="i-art" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 16 5-5 4 4 3-3 6 6"/></symbol>
+</svg>
 <main class="wide">
   <p class="eyebrow">Collectibles</p>
   <h1>The shelf</h1>
-  <p class="lede">I collect The Last of Us and Uncharted, mostly sealed, graded and high-grade, along with fictional rookie cards: the first trading card a video game character ever appeared on.</p>
+  <p class="lede">I collect The Last of Us and Uncharted: sealed games graded WATA 9.8 A+, first-print comics graded CGC 9.8, and the rare trading cards these characters have appeared on. I'm especially into fictional rookie cards, the first card a video game character ever appeared on.</p>
 
   <!-- Replace with a photo of the shelf: <div class="hero-shot"><img src="assets/img/shelf.jpg" alt="My collection"></div> -->
   <div class="hero-shot">Shelf photo goes here</div>
-  <p class="caption">The display. Add a short caption naming what's in shot.</p>
 
-  <div class="filters" role="group" aria-label="Filter by franchise">
+  <div class="filters" role="group" aria-label="Filter by section">
     <button aria-pressed="true" data-filter="all">All</button>
     <button aria-pressed="false" data-filter="tlou">The Last of Us</button>
     <button aria-pressed="false" data-filter="uncharted">Uncharted</button>
-    <button aria-pressed="false" data-filter="frc">Fictional rookie cards</button>
+    <button aria-pressed="false" data-filter="frc">Cards</button>
+    <button aria-pressed="false" data-filter="wanted">Wanted</button>
   </div>
 
   <section data-franchise="tlou">
-    <h2>The Last of Us <span class="count">4 items</span></h2>
+    <h2>The Last of Us <span class="count">7 items</span></h2>
     <div class="grid">
-      <a class="item" href="#"><div class="img"><span class="grade">WATA 9.8 A+</span><svg class="ph" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="12" r="3"/></svg></div>
-        <div class="cat">Sealed game</div><div class="name">The Last of Us sealed game [title]</div></a>
-      <a class="item" href="#"><div class="img"><span class="grade">CGC 9.8</span><svg class="ph" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h8M8 15h5"/></svg></div>
-        <div class="cat">Comic</div><div class="name">The Last of Us comic, first print [issue]</div></a>
-      <a class="item" href="#"><div class="img"><svg class="ph" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="6"/><path d="M9 3h6M9 21h6M12 9v3l2 1"/></svg></div>
-        <div class="cat">Replica</div><div class="name">Joel's Watch</div></a>
-      <a class="item" href="#"><div class="img"><svg class="ph" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="3" width="14" height="18" rx="2"/></svg></div>
-        <div class="cat">Cards</div><div class="name">PlayStation Experience cards</div></a>
+      <div class="item"><div class="img"><span class="grade">WATA 9.8 A+</span><svg class="ph" width="36" height="36"><use href="#i-game"/></svg></div>
+        <div class="cat">Sealed game</div><div class="name">The Last of Us, Foster City print</div></div>
+      <div class="item"><div class="img"><span class="grade">WATA 9.8 A+</span><svg class="ph" width="36" height="36"><use href="#i-game"/></svg></div>
+        <div class="cat">Sealed game</div><div class="name">The Last of Us Part II</div></div>
+      <div class="item"><div class="img"><span class="grade">WATA 9.8 A++</span><svg class="ph" width="36" height="36"><use href="#i-game"/></svg></div>
+        <div class="cat">Sealed game</div><div class="name">The Last of Us Part II, spare copy</div></div>
+      <div class="item"><div class="img"><svg class="ph" width="36" height="36"><use href="#i-watch"/></svg></div>
+        <div class="cat">Watch</div><div class="name">Joel&#x27;s Watch</div></div>
+      <div class="item"><div class="img"><svg class="ph" width="36" height="36"><use href="#i-art"/></svg></div>
+        <div class="cat">Artwork</div><div class="name">Savage Starlight Artwork 4</div></div>
+      <div class="item"><div class="img"><svg class="ph" width="36" height="36"><use href="#i-art"/></svg></div>
+        <div class="cat">Stamps</div><div class="name">The Last of Us Croatia stamps</div></div>
+      <div class="item"><div class="img"><svg class="ph" width="36" height="36"><use href="#i-card"/></svg></div>
+        <div class="cat">Card</div><div class="name">Moth Wolf tasting card</div></div>
     </div>
   </section>
 
   <section data-franchise="uncharted">
-    <h2>Uncharted <span class="count">4 items</span></h2>
+    <h2>Uncharted <span class="count">12 items</span></h2>
     <div class="grid">
-      <a class="item" href="#"><div class="img"><span class="grade">WATA 9.8 A+</span><svg class="ph" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="12" r="3"/></svg></div>
-        <div class="cat">Sealed game</div><div class="name">Uncharted sealed game [title]</div></a>
-      <a class="item" href="#"><div class="img"><svg class="ph" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="6"/><path d="M9 3h6M9 21h6M12 9v3l2 1"/></svg></div>
-        <div class="cat">Replica</div><div class="name">Drake's Watch</div></a>
-      <a class="item" href="#"><div class="img"><svg class="ph" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 9l3 3 3-3"/></svg></div>
-        <div class="cat">Cards</div><div class="name">Uncharted 4 Poker Cards</div></a>
-      <a class="item" href="#"><div class="img"><svg class="ph" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="3" width="14" height="18" rx="2"/></svg></div>
-        <div class="cat">Cards</div><div class="name">Top Trumps Uncharted (UK)</div></a>
+      <div class="item"><div class="img"><span class="grade">WATA 9.8 A+</span><svg class="ph" width="36" height="36"><use href="#i-game"/></svg></div>
+        <div class="cat">Sealed game</div><div class="name">Uncharted: Drake&#x27;s Fortune</div></div>
+      <div class="item"><div class="img"><span class="grade">WATA 9.8 A+</span><svg class="ph" width="36" height="36"><use href="#i-game"/></svg></div>
+        <div class="cat">Sealed game</div><div class="name">Uncharted 2: Among Thieves</div></div>
+      <div class="item"><div class="img"><span class="grade">WATA 9.8 A+</span><svg class="ph" width="36" height="36"><use href="#i-game"/></svg></div>
+        <div class="cat">Sealed game</div><div class="name">Uncharted: Golden Abyss</div></div>
+      <div class="item"><div class="img"><svg class="ph" width="36" height="36"><use href="#i-game"/></svg></div>
+        <div class="cat">Game</div><div class="name">Uncharted 2 Fortune Hunter Edition (×2)</div></div>
+      <div class="item"><div class="img"><svg class="ph" width="36" height="36"><use href="#i-game"/></svg></div>
+        <div class="cat">Game</div><div class="name">Uncharted 2, Japanese cover</div></div>
+      <div class="item"><div class="img"><svg class="ph" width="36" height="36"><use href="#i-game"/></svg></div>
+        <div class="cat">Game</div><div class="name">Uncharted 2, Australian digipak</div></div>
+      <div class="item"><div class="img"><span class="grade">CGC 9.8</span><svg class="ph" width="36" height="36"><use href="#i-comic"/></svg></div>
+        <div class="cat">Comic</div><div class="name">Uncharted #1, regular cover</div></div>
+      <div class="item"><div class="img"><span class="grade">CGC 9.6</span><svg class="ph" width="36" height="36"><use href="#i-comic"/></svg></div>
+        <div class="cat">Comic</div><div class="name">Uncharted #1, Adam Hughes cover</div></div>
+      <div class="item"><div class="img"><span class="grade">CGC 9.8</span><svg class="ph" width="36" height="36"><use href="#i-comic"/></svg></div>
+        <div class="cat">Comic</div><div class="name">Uncharted #2</div></div>
+      <div class="item"><div class="img"><span class="grade">CGC 9.8</span><svg class="ph" width="36" height="36"><use href="#i-comic"/></svg></div>
+        <div class="cat">Comic</div><div class="name">Uncharted #4</div></div>
+      <div class="item"><div class="img"><span class="grade">CGC 9.8</span><svg class="ph" width="36" height="36"><use href="#i-comic"/></svg></div>
+        <div class="cat">Comic</div><div class="name">Uncharted #5</div></div>
+      <div class="item"><div class="img"><svg class="ph" width="36" height="36"><use href="#i-watch"/></svg></div>
+        <div class="cat">Watch</div><div class="name">Drake&#x27;s Watch</div></div>
     </div>
   </section>
 
   <section data-franchise="frc">
-    <h2>Fictional rookie cards <span class="count">template</span></h2>
-    <p class="section-note">The first card a character ever appeared on. Every one checked by eye.</p>
+    <h2>Cards &amp; fictional rookies <span class="count">6 sets</span></h2>
+    <p class="section-note">Very few trading cards exist for these characters, and no public checklist covers most of them. That's what makes them fun to hunt.</p>
     <div class="grid">
-      <a class="item" href="#"><div class="img"><span class="grade">RC</span><svg class="ph" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M8 17c1-2 2.5-3 4-3s3 1 4 3"/></svg></div>
-        <div class="cat">Character · Year</div><div class="name">Nathan Drake, first card</div></a>
-      <a class="item" href="#"><div class="img"><span class="grade">RC</span><svg class="ph" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M8 17c1-2 2.5-3 4-3s3 1 4 3"/></svg></div>
-        <div class="cat">Character · Year</div><div class="name">Joel, first card</div></a>
-      <a class="item" href="#"><div class="img"><span class="grade">RC</span><svg class="ph" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M8 17c1-2 2.5-3 4-3s3 1 4 3"/></svg></div>
-        <div class="cat">Character · Year</div><div class="name">Ellie, first card</div></a>
-      <a class="item" href="#"><div class="img"><span class="grade">RC</span><svg class="ph" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M8 17c1-2 2.5-3 4-3s3 1 4 3"/></svg></div>
-        <div class="cat">Character · Year</div><div class="name">Add a character</div></a>
+      <div class="item"><div class="img"><span class="grade">PSX</span><svg class="ph" width="36" height="36"><use href="#i-card"/></svg></div>
+        <div class="cat">Uncharted · 2015</div><div class="name">PlayStation Experience 2015 (×2)</div></div>
+      <div class="item"><div class="img"><span class="grade">PSX</span><svg class="ph" width="36" height="36"><use href="#i-card"/></svg></div>
+        <div class="cat">Uncharted · 2016</div><div class="name">PlayStation Experience 2016</div></div>
+      <div class="item"><div class="img"><span class="grade">PSX</span><svg class="ph" width="36" height="36"><use href="#i-card"/></svg></div>
+        <div class="cat">Uncharted · 2017</div><div class="name">PlayStation Experience 2017</div></div>
+      <div class="item"><div class="img"><svg class="ph" width="36" height="36"><use href="#i-card"/></svg></div>
+        <div class="cat">Uncharted</div><div class="name">Uncharted 4 poker cards</div></div>
+      <div class="item"><div class="img"><svg class="ph" width="36" height="36"><use href="#i-card"/></svg></div>
+        <div class="cat">Uncharted</div><div class="name">Top Trumps Uncharted (UK)</div></div>
+      <div class="item"><div class="img"><svg class="ph" width="36" height="36"><use href="#i-card"/></svg></div>
+        <div class="cat">Uncharted</div><div class="name">Bandai board game cards (USA)</div></div>
     </div>
   </section>
 
   <section data-franchise="wanted">
-    <h2>Wanted</h2>
-    <p class="section-note">Things I'm still hunting. If you have one, get in touch.</p>
+    <h2>Wanted <span class="count">7</span></h2>
+    <p class="section-note">Still hunting. If you have one, get in touch.</p>
     <ul class="rows">
-      <li><div class="row"><div><h3>Item name</h3><p>Why it matters, what grade you'd want.</p></div><span class="meta">Wanted</span></div></li>
+      <li><div class="row"><div><h3>The Last of Us: American Dreams #1 to #4 and Edition #1</h3><p>First prints, CGC 9.8, unsigned</p></div><span class="meta">Wanted</span></div></li>
+      <li><div class="row"><div><h3>Savage Starlight original covers by Michael Avon Oeming</h3><p>The black-and-white originals. #1 most of all</p></div><span class="meta">Wanted</span></div></li>
+      <li><div class="row"><div><h3>Uncharted 3, Uncharted 4 and The Lost Legacy</h3><p>Sealed, WATA 9.8 A+</p></div><span class="meta">Wanted</span></div></li>
+      <li><div class="row"><div><h3>Uncharted #1 alt art</h3><p>First print, CGC 9.8, unsigned</p></div><span class="meta">Wanted</span></div></li>
+      <li><div class="row"><div><h3>More PlayStation Experience 2015 Uncharted cards</h3><p>Happy to double up on ones I have</p></div><span class="meta">Wanted</span></div></li>
+      <li><div class="row"><div><h3>Uncharted Monopoly cards</h3><p>Plus other Uncharted card oddities</p></div><span class="meta">Wanted</span></div></li>
+      <li><div class="row"><div><h3>Uncharted 2 folio book</h3><p>Ungraded is fine</p></div><span class="meta">Wanted</span></div></li>
     </ul>
   </section>
 </main>

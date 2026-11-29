@@ -295,3 +295,8 @@ footer a { color: var(--muted); }
   main > *:nth-child(n+5) { animation-delay: .2s; }
 }
 @keyframes rise { from { opacity: 0; transform: translateY(8px); } }
+
+.bullets { margin: 8px 0 0; padding-left: 18px; color: var(--text-2); font-size: 14px; }
+.bullets li { margin: 4px 0; padding: 0; }
+.bullets li::before { display: none; }
+.timeline .bullets li { padding: 0; }
