@@ -659,3 +659,10 @@ dialog.lightbox::backdrop { background: rgba(0, 0, 0, 0.88); backdrop-filter: bl
 
 /* Carousel captions: two lines instead of cutting names off */
 .carousel .item .name { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; }
+
+/* Phones: stronger fade behind the floating nav so text doesn't show through */
+@media (max-width: 959px) {
+  .site-header::before { inset: 0 0 -28px 0; background: linear-gradient(to bottom, var(--bg) 72%, transparent); }
+}
+.portrait.big .frame { touch-action: manipulation; }
+.egg-toast { white-space: nowrap; }

@@ -144,8 +144,19 @@
       if (busy || e.metaKey || e.ctrlKey || e.altKey || /input|textarea|select/i.test(e.target.tagName) || e.key.length !== 1) return;
       typed = (typed + e.key.toLowerCase()).slice(-5);
       const hit = Object.keys(EGGS).find((k) => typed.endsWith(k));
-      if (!hit) return;
-      typed = ''; busy = true;
+      if (hit) { typed = ''; fire(hit); }
+    });
+    // Phones: tap the Home photo five times quickly (alternates Joel / Drake).
+    let taps = 0, last = 0, flip = 0;
+    document.querySelectorAll('.portrait.big .frame').forEach((frame) => frame.addEventListener('click', (e) => {
+      if (e.target.closest('.filter-bar')) return;
+      const now = Date.now();
+      taps = now - last < 600 ? taps + 1 : 1; last = now;
+      if (taps >= 5) { taps = 0; fire(flip++ % 2 ? 'drake' : 'joel'); }
+    }));
+    function fire(hit) {
+      if (busy) return;
+      busy = true;
       const egg = EGGS[hit], layer = document.createElement('div'), toast = document.createElement('div');
       layer.className = 'egg-layer'; toast.className = 'egg-toast';
       toast.innerHTML = `${egg.line}<small>${egg.sub}</small>`;
@@ -154,7 +165,7 @@
       requestAnimationFrame(() => toast.classList.add('show'));
       setTimeout(() => toast.classList.remove('show'), 3200);
       setTimeout(() => { layer.remove(); toast.remove(); busy = false; }, 8000);
-    });
+    }
   })();
   // Wanted tiles: one-tap message with the item already written in.
   document.querySelectorAll('.item.want-tlou, .item.want-uncharted').forEach((it) => {
