@@ -245,12 +245,12 @@ p { color: var(--text-2); margin: 0 0 16px; }
 
 /* ---------- Pets ---------- */
 .pet {
-  display: grid; grid-template-columns: 160px 1fr; gap: 20px;
+  display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 24px; align-items: start;
   background: var(--surface); border: 1px solid var(--border); border-radius: 20px;
   padding: 16px; margin-bottom: 16px;
 }
 .pet .photo {
-  aspect-ratio: 1; border-radius: 14px; background: var(--surface-2);
+  aspect-ratio: 3 / 4; border-radius: 14px; background: var(--surface-2);
   display: grid; place-items: center; color: var(--muted); overflow: hidden;
 }
 .pet .photo img { width: 100%; height: 100%; object-fit: cover; }
@@ -277,7 +277,7 @@ dl.traits dd { margin: 0; color: var(--text-2); }
 
 @media (max-width: 520px) {
   .pet { grid-template-columns: 1fr; }
-  .pet .photo { aspect-ratio: 4 / 3; }
+  .pet .photo { aspect-ratio: 4 / 5; }
   h1 { font-size: 26px; }
   .grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
 }
@@ -302,4 +302,4 @@ footer a { color: var(--muted); }
 .timeline .bullets li { padding: 0; }
 .gallery img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 10px; border: 1px solid var(--border); transition: transform .3s; }
 .gallery img:hover { transform: scale(1.02); }
-.pet .photo img { object-position: center 30%; }
+.pet .photo img { object-position: center; }
