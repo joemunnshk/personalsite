@@ -138,11 +138,25 @@
           c.style.setProperty('--d', 1.6 + Math.random() * 1.6 + 's'); c.style.animationDelay = Math.random() * 1.2 + 's';
           layer.append(c);
         } } },
+      goodboy: { line: "Who's a good boy?", sub: 'Special & Minton', make: (layer) => {
+        // Three trails of paw prints walking up the screen, left and right feet alternating
+        for (let t = 0; t < 3; t++) {
+          const x0 = 15 + t * 32 + Math.random() * 8, drift = Math.random() * 16 - 8, tilt = drift * 1.5;
+          for (let i = 0; i < 12; i++) {
+            const p = document.createElement('span'); p.className = 'paw';
+            p.textContent = '🐾';
+            p.style.left = (x0 + drift * i / 12 + (i % 2 ? 2.5 : -2.5)) + 'vw';
+            p.style.top = (100 - i * 8.5) + 'vh';
+            p.style.setProperty('--rot', tilt + 'deg');
+            p.style.animationDelay = (t * 0.35 + i * 0.22) + 's';
+            layer.append(p);
+          }
+        } } },
     };
     let typed = '', busy = false;
     addEventListener('keydown', (e) => {
       if (busy || e.metaKey || e.ctrlKey || e.altKey || /input|textarea|select/i.test(e.target.tagName) || e.key.length !== 1) return;
-      typed = (typed + e.key.toLowerCase()).slice(-5);
+      typed = (typed + e.key.toLowerCase()).slice(-8);
       const hit = Object.keys(EGGS).find((k) => typed.endsWith(k));
       if (hit) { typed = ''; fire(hit); }
     });
@@ -154,6 +168,7 @@
       taps = now - last < 600 ? taps + 1 : 1; last = now;
       if (taps >= 5) { taps = 0; fire(flip++ % 2 ? 'drake' : 'joel'); }
     }));
+    window.siteEgg = fire;
     function fire(hit) {
       if (busy) return;
       busy = true;
@@ -290,7 +305,12 @@
         im.tabIndex = 0;
         im.setAttribute('role', 'button');
         const open = () => { list = g.classList.contains('photo') ? [im] : imgs; idx = list.indexOf(im); show(); dlg.showModal(); };
-        im.addEventListener('click', open);
+        // Single tap opens the photo; double tap on a dog photo is the goodboy egg.
+        let pending = null;
+        im.addEventListener('click', () => {
+          if (pending) { clearTimeout(pending); pending = null; if (window.siteEgg) window.siteEgg('goodboy'); return; }
+          pending = setTimeout(() => { pending = null; open(); }, 280);
+        });
         im.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
       });
     });
