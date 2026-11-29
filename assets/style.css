@@ -650,8 +650,16 @@ code.handle { font: 600 14px "JetBrains Mono", monospace; background: var(--acce
 @media (prefers-reduced-motion: reduce) { .paw { display: none; } }
 
 /* Photos don't zoom; stop phones double-tap zooming them too */
-.gallery img, .pet .photo img, .twins img { touch-action: manipulation; cursor: default; transform: none !important; }
+.gallery img, .pet .photo img, .twins img { touch-action: manipulation; cursor: default; }
 
 /* One heading style on every page: the serif used on Home, Work and the franchise titles */
 main h1 { font-family: "Instrument Serif", Georgia, serif; font-weight: 400; font-size: 44px; line-height: 1.1; letter-spacing: -0.01em; }
 @media (max-width: 520px) { main h1 { font-size: 38px; } }
+
+/* Gentle grow on hover for every photo on the site (new ones included automatically).
+   Logos stay still; the Home portrait grows as a whole so the filter layer moves with it. */
+main img, .portrait.big .frame { transition: transform .3s ease; }
+@media (hover: hover) {
+  main img:not(.logo img):not(.portrait.big img):hover,
+  .portrait.big .frame:hover { transform: scale(1.02); }
+}
