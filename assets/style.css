@@ -716,3 +716,16 @@ main img, .portrait.big .frame { transition: transform .3s ease; }
 .life .pics { display: flex; gap: 8px; }
 .life .pics img { width: 150px; height: auto; aspect-ratio: 3 / 4; object-fit: cover; object-position: center 30%; border-radius: 12px; border: 1px solid var(--border); touch-action: manipulation; }
 @media (max-width: 520px) { .life .pics img { width: calc(50% - 4px); } }
+/* Joined timeline: Special in orange, Minton in blue, meeting on 6 Jan 2026 */
+.life::before { background: linear-gradient(180deg, var(--warm) 0%, var(--cream) 46%, var(--accent) 54%, var(--accent) 100%); }
+.life li.special::before { border-color: var(--warm); }
+.life li.minton::before { border-color: var(--accent); }
+.life li.special.milestone::before { background: var(--warm); box-shadow: 0 0 10px var(--warm); }
+.life li.minton.milestone::before { background: var(--accent); border-color: var(--accent); box-shadow: 0 0 10px var(--accent); }
+.life li.both::before { width: 16px; height: 16px; left: -24px; top: 5px; border: 0; background: var(--grad); box-shadow: 0 0 12px rgba(241,184,98,.6); }
+.life li.both { padding-top: 6px; padding-bottom: 28px; }
+.life li.both p { font-size: 15px; }
+.who-tag { display: inline-block; margin: 0 0 0 8px; padding: 1px 7px; border-radius: 999px; font: 600 10px/1.6 "JetBrains Mono", monospace; letter-spacing: .04em; text-transform: uppercase; vertical-align: 1px; }
+.who-tag.special { background: var(--warm-soft); color: var(--warm); }
+.who-tag.minton { background: var(--accent-soft); color: var(--accent); }
+.life time { display: inline-block; }
