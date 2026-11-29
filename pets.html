@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=202611291941">
+<link rel="stylesheet" href="assets/style.css?v=202611292043">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%232ef098'/><text x='16' y='22' font-family='Arial' font-weight='700' font-size='14' text-anchor='middle' fill='black'>JM</text></svg>">
 </head>
 <body data-page="pets">
@@ -37,7 +37,7 @@
       <div class="dates mono">5 Oct 2012 – 6 Jan 2026</div>
       <p>Special came home with us at eleven years old, grey around the muzzle and already a gentleman. He was the most patient son we could have asked for: birthday hats, Christmas hats, even a face mask, all taken with a wag.</p>
       <dl class="traits">
-        <dt>Breed</dt><dd>Labrador Retriever</dd>
+        <dt>Breed</dt><dd>Labrador</dd>
         <dt>Colour</dt><dd>Black</dd>
         <dt>Adopted</dt><dd>20 March 2024</dd>
         <dt>With us</dt><dd>1 year, 9 months, 17 days</dd>
@@ -58,7 +58,7 @@
       <div class="dates mono">Born 6 Jan 2026</div>
       <p>Minton joined us at ten weeks old. He's a chocolate lab with a lot to live up to, and he's doing it his own way: mostly upside down, occasionally with the scissors, and once as Doctor Doom.</p>
       <dl class="traits">
-        <dt>Breed</dt><dd>Labrador Retriever</dd>
+        <dt>Breed</dt><dd>Labrador</dd>
         <dt>Colour</dt><dd>Chocolate</dd>
         <dt>Adopted</dt><dd>20 March 2026</dd>
         <dt>Age</dt><dd data-since="2026-01-06">10 months</dd>
@@ -95,10 +95,10 @@
 
   <h2>Minton, in pictures</h2>
   <div class="gallery">
-    <img style="object-fit: contain; background: #ece6da" src="assets/img/thumbs/minton-puppy.jpg" alt="Minton as a puppy rolling on his back" loading="lazy" width="480" height="640">
+    <img src="assets/img/thumbs/minton-puppy.jpg" alt="Minton as a puppy rolling on his back" loading="lazy" width="480" height="640">
     <img src="assets/img/thumbs/minton-puppy-bed.jpg" alt="Minton as a puppy on his bed with a rope toy" loading="lazy" width="480" height="640">
     <img src="assets/img/thumbs/minton-puppy-car.jpg" alt="Minton as a puppy, held in someone's arms in a car" loading="lazy" width="494" height="640">
-    <img style="object-position: center 4%" src="assets/img/thumbs/minton-scissors.jpg" alt="Minton holding a pair of scissors in his mouth" loading="lazy" width="480" height="640">
+    <img src="assets/img/thumbs/minton-scissors.jpg" alt="Minton holding a pair of scissors in his mouth" loading="lazy" width="480" height="640">
     <img src="assets/img/thumbs/minton-doom.jpg" alt="Minton asleep under a Doctor Doom mask" loading="lazy" width="480" height="640">
     <img src="assets/img/thumbs/minton-trail.jpg" alt="Minton sitting on a hiking trail" loading="lazy" width="480" height="640">
   </div>
@@ -120,10 +120,13 @@
       const parts = [];
       if (y) parts.push(y + (y === 1 ? ' year' : ' years'));
       if (mo || !y) parts.push(mo + (mo === 1 ? ' month' : ' months'));
+      const anchor = new Date(b); anchor.setMonth(b.getMonth() + m);
+      const d = Math.floor((now - anchor) / 864e5);
+      if (!y && d) parts.push(d + (d === 1 ? ' day' : ' days'));
       el.textContent = parts.join(', ');
     });
   })();
 </script>
-<script src="assets/site.js?v=202611291941"></script>
+<script src="assets/site.js?v=202611292043"></script>
 </body>
 </html>

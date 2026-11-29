@@ -522,3 +522,7 @@ dialog.lightbox::backdrop { background: rgba(0, 0, 0, 0.88); backdrop-filter: bl
 ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .25s; }
 @media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
 @media (max-width: 520px) { .shelf-head h2 { display: block; } .shelf-head h2 .count { margin-left: 6px; white-space: nowrap; } }
+
+/* Show whole dog photos: portrait tiles instead of square crops */
+.gallery img { height: auto; aspect-ratio: 3 / 4; object-position: center 30%; }
+.twin img { height: auto; aspect-ratio: 3 / 4; object-position: center 30%; }
