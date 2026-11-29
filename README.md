@@ -2,7 +2,7 @@
 
 Plain HTML/CSS/JS, no build step. Hosted on GitHub Pages at https://joemunnshk.github.io/personalsite/
 
-- `index.html` home · `about.html` bio and career (`career.html` redirects here) · `collectibles.html` · `pets.html` · `404.html`
+- `index.html` home · `work.html` career and Packs API contact (`about.html` and `career.html` redirect here) · `collectibles.html` · `pets.html` · `404.html`
 - `assets/style.css` colours (Collector Crypt palette) and layout; dark/light tokens at the top
 - `assets/site.js` shared nav, footer, theme toggle, tabs, carousels, card-grid "Show all", photo filters and lightbox
 - `assets/img/` photos. Pet photos live in `thumbs/` (640px) with the full-size copy one level up; the lightbox swaps between them
