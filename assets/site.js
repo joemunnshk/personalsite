@@ -104,6 +104,20 @@
     addEventListener('resize', update);
     update();
   });
+  // Card grids: show the first rows, then a "Show all" button (Uncharted alone is hundreds of cards).
+  document.querySelectorAll('.card-grid:not(.other-grid)').forEach((grid) => {
+    const items = grid.querySelectorAll('.item'), LIMIT = 12;
+    if (items.length <= LIMIT) return;
+    items.forEach((it, i) => { if (i >= LIMIT) it.classList.add('is-extra'); });
+    const btn = document.createElement('button');
+    btn.type = 'button'; btn.className = 'show-all-btn';
+    btn.textContent = `Show all ${items.length}`;
+    btn.addEventListener('click', () => {
+      const open = grid.classList.toggle('show-all');
+      btn.textContent = open ? 'Show fewer' : `Show all ${items.length}`;
+    });
+    grid.after(btn);
+  });
   // Lightbox for photos: click any gallery/pet photo to see it large.
   (function () {
     const groups = [...document.querySelectorAll('.gallery, .pet .photo, .twins')];
