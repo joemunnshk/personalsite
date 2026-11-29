@@ -118,6 +118,43 @@
     });
     grid.after(btn);
   });
+  // Easter eggs: type "joel" (fireflies) or "drake" (treasure) anywhere.
+  (function () {
+    const EGGS = {
+      joel: { line: 'Endure and survive.', sub: 'The Last of Us', make: (layer) => {
+        for (let i = 0; i < 40; i++) {
+          const f = document.createElement('span'); f.className = 'firefly';
+          f.style.left = Math.random() * 100 + 'vw'; f.style.top = 60 + Math.random() * 45 + 'vh';
+          f.style.setProperty('--x', (Math.random() * 30 - 15) + 'vw');
+          f.style.setProperty('--d', 4 + Math.random() * 4 + 's'); f.style.animationDelay = Math.random() * 1.5 + 's';
+          layer.append(f);
+        } } },
+      drake: { line: 'Sic Parvis Magna', sub: 'Uncharted', make: (layer) => {
+        for (let i = 0; i < 60; i++) {
+          const c = document.createElement('span'); c.className = 'coin';
+          c.style.left = Math.random() * 100 + 'vw';
+          c.style.setProperty('--x', (Math.random() * 16 - 8) + 'vw'); c.style.setProperty('--r', (Math.random() * 1080 - 540) + 'deg');
+          c.style.setProperty('--d', 1.6 + Math.random() * 1.6 + 's'); c.style.animationDelay = Math.random() * 1.2 + 's';
+          layer.append(c);
+        } } },
+    };
+    let typed = '', busy = false;
+    addEventListener('keydown', (e) => {
+      if (busy || e.metaKey || e.ctrlKey || e.altKey || /input|textarea|select/i.test(e.target.tagName) || e.key.length !== 1) return;
+      typed = (typed + e.key.toLowerCase()).slice(-5);
+      const hit = Object.keys(EGGS).find((k) => typed.endsWith(k));
+      if (!hit) return;
+      typed = ''; busy = true;
+      const egg = EGGS[hit], layer = document.createElement('div'), toast = document.createElement('div');
+      layer.className = 'egg-layer'; toast.className = 'egg-toast';
+      toast.innerHTML = `${egg.line}<small>${egg.sub}</small>`;
+      document.body.append(layer, toast);
+      egg.make(layer);
+      requestAnimationFrame(() => toast.classList.add('show'));
+      setTimeout(() => toast.classList.remove('show'), 3200);
+      setTimeout(() => { layer.remove(); toast.remove(); busy = false; }, 8000);
+    });
+  })();
   // Wanted tiles: one-tap message with the item already written in.
   document.querySelectorAll('.item.want-tlou, .item.want-uncharted').forEach((it) => {
     const name = it.querySelector('.name')?.textContent.trim();
