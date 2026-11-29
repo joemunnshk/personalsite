@@ -256,7 +256,6 @@
       if (mini) { fig.title = `Photo filter: ${f.name}. Tap to change`; fig.setAttribute('aria-label', fig.title); }
       btns.forEach((b, k) => b.setAttribute('aria-checked', FILTERS[k] === f));
       label.textContent = f.name;
-      try { localStorage.setItem('photoFilter', f.id); } catch (e) {}
       if (!f.px) { canvas.hidden = true; return; }
       const n = f.size || img.naturalWidth;
       canvas.width = canvas.height = n;
@@ -270,62 +269,15 @@
       ctx.putImageData(data, 0, 0);
       canvas.hidden = false;
     };
-    let saved = 'prism';
-    try { saved = localStorage.getItem('photoFilter') || saved; } catch (e) {}
-    const start = () => apply(FILTERS.find((f) => f.id === saved) || FILTERS[2]);
+    const start = () => apply(FILTERS[0]); // always open on the Original photo
     img.complete && img.naturalWidth ? start() : img.addEventListener('load', start);
   });
-  // Lightbox for photos: click any gallery/pet photo to see it large.
-  (function () {
-    const groups = [...document.querySelectorAll('.gallery, .pet .photo, .twins')];
-    if (!groups.length || !window.HTMLDialogElement) return;
-    const dlg = document.createElement('dialog');
-    dlg.className = 'lightbox';
-    dlg.innerHTML = '<div class="stage"><img alt=""></div><p class="cap"></p>' +
-      '<button class="close" type="button" aria-label="Close">✕</button>' +
-      '<button class="prev" type="button" aria-label="Previous photo">‹</button>' +
-      '<button class="next" type="button" aria-label="Next photo">›</button>';
-    document.body.append(dlg);
-    const big = dlg.querySelector('img'), cap = dlg.querySelector('.cap');
-    let list = [], idx = 0;
-    const full = (src) => src.replace('/thumbs/', '/');
-    const show = () => {
-      const im = list[idx];
-      big.src = full(im.getAttribute('src'));
-      big.alt = im.alt; cap.textContent = im.alt;
-      const multi = list.length > 1;
-      dlg.querySelector('.prev').hidden = !multi;
-      dlg.querySelector('.next').hidden = !multi;
-    };
-    const step = (d) => { idx = (idx + d + list.length) % list.length; show(); };
-    groups.forEach((g) => {
-      const imgs = [...g.querySelectorAll('img')];
-      imgs.forEach((im, i) => {
-        im.classList.add('zoomable');
-        im.tabIndex = 0;
-        im.setAttribute('role', 'button');
-        const open = () => { list = g.classList.contains('photo') ? [im] : imgs; idx = list.indexOf(im); show(); dlg.showModal(); };
-        // Single tap opens the photo; double tap on a dog photo is the goodboy egg.
-        let pending = null;
-        im.addEventListener('click', () => {
-          if (pending) { clearTimeout(pending); pending = null; if (window.siteEgg) window.siteEgg('goodboy'); return; }
-          pending = setTimeout(() => { pending = null; open(); }, 280);
-        });
-        im.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
-      });
+  // Dog photos: no zoom or full-screen. Double tap any of them for the goodboy egg.
+  document.querySelectorAll('.gallery img, .pet .photo img, .twins img').forEach((im) => {
+    let last = 0;
+    im.addEventListener('click', () => {
+      const now = Date.now();
+      if (now - last < 350) { last = 0; if (window.siteEgg) window.siteEgg('goodboy'); } else last = now;
     });
-    dlg.querySelector('.close').addEventListener('click', () => dlg.close());
-    dlg.querySelector('.prev').addEventListener('click', () => step(-1));
-    dlg.querySelector('.next').addEventListener('click', () => step(1));
-    dlg.addEventListener('click', (e) => { if (e.target === dlg || e.target.classList.contains('stage')) dlg.close(); });
-    dlg.addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft') step(-1); if (e.key === 'ArrowRight') step(1); });
-    // Swipe on phones
-    let x0 = null;
-    dlg.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; }, { passive: true });
-    dlg.addEventListener('touchend', (e) => {
-      if (x0 === null) return;
-      const dx = e.changedTouches[0].clientX - x0; x0 = null;
-      if (Math.abs(dx) > 50 && list.length > 1) step(dx < 0 ? 1 : -1);
-    });
-  })();
+  });
 })();
