@@ -11,8 +11,10 @@
 <meta property="og:title" content="Joe Munns">
 <meta property="og:description" content="Collectibles operator in Hong Kong. First employee at Collector Crypt, The Last of Us and Uncharted collector, exploring vibecoding.">
 <meta property="og:url" content="https://joemunnshk.github.io/personalsite/">
-<meta property="og:image" content="https://joemunnshk.github.io/personalsite/assets/img/joe.jpg">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://joemunnshk.github.io/personalsite/assets/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@joemunnshk">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#f4f3ee" media="(prefers-color-scheme: light)">
@@ -20,19 +22,22 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=202611292148">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%232ef098'/><text x='16' y='22' font-family='Arial' font-weight='700' font-size='14' text-anchor='middle' fill='black'>JM</text></svg>">
+<link rel="stylesheet" href="assets/style.css?v=202611292158">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
 </head>
 <body data-page="home">
 <a class="skip" href="#main">Skip to content</a>
 <main id="main">
   <section class="intro">
-    <div class="avatar"><img src="assets/img/joe.jpg" alt="Joe Munns" width="88" height="88"></div>
+    <div class="avatar" data-filters="mini"><img src="assets/img/joe.jpg" alt="Joe Munns" width="88" height="88"></div>
 
     <div>
       <h1>Joe Munns</h1>
       <p class="lede">Hey, I'm Joe. I'm based in Hong Kong and I've been in collectibles for over 15 years: first as a player, then as a Yu-Gi-Oh! reseller, now as an operator.</p>
-      <p class="lede">I was the first employee at <a href="https://collectorcrypt.com">Collector Crypt</a>, now the world's largest digital repack company and tokenised card marketplace. I run business development there and am chief of staff to the CEO. <a href="about.html">More about me</a>.</p>
+      <p class="lede">I was the first employee at <a href="https://collectorcrypt.com">Collector Crypt</a>, now the world's largest digital repack company and tokenised card marketplace. I'm VP there, running the business side, and chief of staff to the CEO. <a href="about.html">More about me</a>.</p>
       <p class="lede">Away from work I collect every Uncharted and The Last of Us card, 9.8+ graded games and comics, and fictional rookie cards. Lately I've been vibecoding: building things like this site by talking to AI.</p>
     </div>
 
@@ -44,6 +49,8 @@
     </div>
   </section>
 
+  <p class="now"><span class="now-tag mono">Now · Nov 2026</span> Growing the Packs API at Collector Crypt, learning Mandarin, raising Minton and vibecoding tools for collectors.</p>
+
   <div class="tabs" role="tablist">
     <button role="tab" id="t-now" aria-selected="true" aria-controls="tab-now">Now</button>
     <button role="tab" id="t-building" aria-selected="false" aria-controls="tab-building" tabindex="-1">Vibecoding</button>
@@ -51,7 +58,7 @@
 
   <section id="tab-now" class="tabpanel" role="tabpanel" aria-labelledby="t-now">
     <ul class="rows">
-      <li><a class="row" href="about.html">
+      <li><a class="row" href="https://collectorcrypt.com">
         <div><h3>Building at Collector Crypt</h3><p>Packs for any platform: 30+ integrations and $2B+ in packs GMV.</p></div>
         <span class="meta">Hong Kong</span></a></li>
       <li><a class="row" href="collectibles.html">
@@ -72,12 +79,12 @@
       <li><a class="row" href="https://joemunnshk.github.io/FRC/">
         <div><h3>Fictional Rookie Cards</h3><p>The first card for every character, each one checked by eye.</p></div>
         <span class="meta mono">2026</span></a></li>
-      <li><div class="row">
-        <div><h3>This website</h3><p>Static HTML on GitHub Pages, styled in Collector Crypt colours.</p></div>
-        <span class="meta mono">2026</span></div></li>
+      <li><a class="row" href="https://github.com/joemunnshk/personalsite">
+        <div><h3>This website</h3><p>Static HTML on GitHub Pages, styled in Collector Crypt colours. The code is on GitHub.</p></div>
+        <span class="meta mono">2026</span></a></li>
     </ul>
   </section>
 </main>
-<script src="assets/site.js?v=202611292148"></script>
+<script src="assets/site.js?v=202611292158"></script>
 </body>
 </html>

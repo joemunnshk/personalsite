@@ -118,9 +118,20 @@
     });
     grid.after(btn);
   });
+  // Wanted tiles: one-tap message with the item already written in.
+  document.querySelectorAll('.item.want-tlou, .item.want-uncharted').forEach((it) => {
+    const name = it.querySelector('.name')?.textContent.trim();
+    if (!name) return;
+    const text = encodeURIComponent(`Hi Joe, I saw your wants list. I have: ${name}`);
+    const cta = document.createElement('div');
+    cta.className = 'want-cta';
+    cta.innerHTML = `Have one? <a href="https://x.com/messages/compose?recipient_id=1618153183179866115&text=${text}">DM on X</a> · <a href="https://ig.me/m/joemunnshk">Instagram</a>`;
+    it.append(cta);
+  });
   // Photo filters on the About portrait, drawn on a canvas.
   document.querySelectorAll('[data-filters]').forEach((fig) => {
-    const frame = fig.querySelector('.frame'), img = frame.querySelector('img');
+    const frame = fig.querySelector('.frame') || fig, img = frame.querySelector('img');
+    const mini = fig.dataset.filters === 'mini'; // avatar: no swatches, tap to cycle
     const canvas = document.createElement('canvas');
     canvas.setAttribute('aria-hidden', 'true');
     frame.append(canvas);
@@ -167,8 +178,18 @@
       b.addEventListener('click', () => apply(f));
       bar.append(b); return b;
     });
-    bar.append(label); frame.append(bar);
+    bar.append(label);
+    let current = null;
+    if (!mini) frame.append(bar);
+    else {
+      fig.setAttribute('role', 'button'); fig.tabIndex = 0;
+      const next = () => apply(FILTERS[(FILTERS.indexOf(current) + 1) % FILTERS.length]);
+      fig.addEventListener('click', next);
+      fig.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); next(); } });
+    }
     const apply = (f) => {
+      current = f;
+      if (mini) { fig.title = `Photo filter: ${f.name}. Tap to change`; fig.setAttribute('aria-label', fig.title); }
       btns.forEach((b, k) => b.setAttribute('aria-checked', FILTERS[k] === f));
       label.textContent = f.name;
       try { localStorage.setItem('photoFilter', f.id); } catch (e) {}

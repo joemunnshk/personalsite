@@ -1,11 +1,13 @@
 # Joe Munns — personal site
 
-Plain HTML/CSS/JS, no build step. Hosted on GitHub Pages.
+Plain HTML/CSS/JS, no build step. Hosted on GitHub Pages at https://joemunnshk.github.io/personalsite/
 
-- `index.html` home · `career.html` · `collectibles.html` · `pets.html`
+- `index.html` home · `about.html` bio and career (`career.html` redirects here) · `collectibles.html` · `pets.html` · `404.html`
 - `assets/style.css` colours (Collector Crypt palette) and layout; dark/light tokens at the top
-- `assets/site.js` shared nav, footer, theme toggle, tabs and filters
-- `assets/img/` photos
+- `assets/site.js` shared nav, footer, theme toggle, tabs, carousels, card-grid "Show all", photo filters and lightbox
+- `assets/img/` photos. Pet photos live in `thumbs/` (640px) with the full-size copy one level up; the lightbox swaps between them
+- `favicon.ico`, `assets/img/favicon-32.png`, `apple-touch-icon.png`, `icon-192/512.png` and the 1200×630 share card `og.jpg`
 
 Preview locally: `python3 -m http.server 4321` then open http://localhost:4321
-Placeholders waiting on real info are marked `[like this]` or with an orange "fill in" tag.
+
+Run `./bump.sh` before pushing CSS or JS changes so visitors don't get stale cached files.
