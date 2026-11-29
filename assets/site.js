@@ -118,6 +118,78 @@
     });
     grid.after(btn);
   });
+  // Photo filters on the About portrait, drawn on a canvas.
+  document.querySelectorAll('[data-filters]').forEach((fig) => {
+    const frame = fig.querySelector('.frame'), img = frame.querySelector('img');
+    const canvas = document.createElement('canvas');
+    canvas.setAttribute('aria-hidden', 'true');
+    frame.append(canvas);
+    const ctx = canvas.getContext('2d', { willReadFrequently: true });
+    const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+    const lum = (d, i) => 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
+    const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
+    // Smooth gradient map through a list of stops
+    const ramp = (stops) => { const c = stops.map(hex); return (t) => {
+      const x = Math.min(0.9999, Math.max(0, t)) * (c.length - 1), k = Math.floor(x), f = x - k;
+      return [0, 1, 2].map((j) => c[k][j] + (c[k + 1][j] - c[k][j]) * f);
+    }; };
+    const contrast = (l, k) => Math.min(255, Math.max(0, (l - 128) * k + 128)) / 255;
+    const FILTERS = [
+      { id: 'original', name: 'Original', swatch: `url(${img.getAttribute('src')})` },
+      { id: 'crypt', name: "Crypt '98", size: 150, swatch: 'linear-gradient(135deg,#2ef098,#0d4a2f)',
+        px(d, i, x, y) { // Game Boy-style 4 tones in Collector Crypt green, ordered dither
+          const pal = this.pal || (this.pal = ['#03120b', '#0d4a2f', '#17a464', '#2ef098'].map(hex));
+          const t = contrast(lum(d, i), 1.2) * 3 + (BAYER[(y % 4) * 4 + (x % 4)] / 16 - 0.5);
+          return pal[Math.max(0, Math.min(3, Math.round(t)))];
+        } },
+      { id: 'prism', name: 'Prism', swatch: 'linear-gradient(135deg,#ff3b3b,#ff9d1c,#ffe14a,#2ef098,#2f7bff,#8a3ffc)',
+        px(d, i) { // Dark Side of the Moon bands: shadows to black, then violet → red
+          const r = this.r || (this.r = ramp(['#000000', '#2a0f52', '#6a2cf5', '#2f7bff', '#2ef098', '#ffe14a', '#ff9d1c', '#ff3b3b']));
+          return r(Math.round(contrast(lum(d, i), 1.15) * 9) / 9);
+        } },
+      { id: 'noir', name: 'Noir', swatch: 'linear-gradient(135deg,#fff,#111)',
+        px(d, i) { const v = Math.pow(contrast(lum(d, i), 1.35), 1.1) * 255; return [v, v, v]; } },
+      { id: 'amber', name: 'Amber', swatch: 'linear-gradient(135deg,#ffe2b3,#ff9d1c,#1a0d00)',
+        px(d, i) { const r = this.r || (this.r = ramp(['#0b0500', '#6b3300', '#ff9d1c', '#fff1d6'])); return r(contrast(lum(d, i), 1.15)); } },
+      { id: 'riso', name: 'Riso', size: 258, swatch: 'radial-gradient(circle,#ff2e88 30%,#0b1f4a 32%)',
+        px(d, i, x, y) { // risograph pink dots on navy
+          const t = contrast(lum(d, i), 1.2) + (BAYER[(y % 4) * 4 + (x % 4)] / 16 - 0.5) * 0.6;
+          return t > 0.5 ? (t > 0.9 ? [255, 236, 244] : [255, 46, 136]) : [11, 31, 74];
+        } },
+    ];
+    const bar = document.createElement('div');
+    bar.className = 'filter-bar'; bar.setAttribute('role', 'radiogroup'); bar.setAttribute('aria-label', 'Photo filter');
+    const label = document.createElement('span'); label.className = 'filter-name';
+    const btns = FILTERS.map((f) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.setAttribute('role', 'radio'); b.setAttribute('aria-label', f.name); b.title = f.name;
+      b.style.backgroundImage = f.swatch;
+      b.addEventListener('click', () => apply(f));
+      bar.append(b); return b;
+    });
+    bar.append(label); frame.append(bar);
+    const apply = (f) => {
+      btns.forEach((b, k) => b.setAttribute('aria-checked', FILTERS[k] === f));
+      label.textContent = f.name;
+      try { localStorage.setItem('photoFilter', f.id); } catch (e) {}
+      if (!f.px) { canvas.hidden = true; return; }
+      const n = f.size || img.naturalWidth;
+      canvas.width = canvas.height = n;
+      canvas.classList.toggle('pixel', !!f.size);
+      ctx.drawImage(img, 0, 0, n, n);
+      const data = ctx.getImageData(0, 0, n, n), d = data.data;
+      for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
+        const i = (y * n + x) * 4, c = f.px(d, i, x, y);
+        d[i] = c[0]; d[i + 1] = c[1]; d[i + 2] = c[2];
+      }
+      ctx.putImageData(data, 0, 0);
+      canvas.hidden = false;
+    };
+    let saved = 'prism';
+    try { saved = localStorage.getItem('photoFilter') || saved; } catch (e) {}
+    const start = () => apply(FILTERS.find((f) => f.id === saved) || FILTERS[2]);
+    img.complete && img.naturalWidth ? start() : img.addEventListener('load', start);
+  });
   // Lightbox for photos: click any gallery/pet photo to see it large.
   (function () {
     const groups = [...document.querySelectorAll('.gallery, .pet .photo, .twins')];
