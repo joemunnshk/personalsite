@@ -300,3 +300,6 @@ footer a { color: var(--muted); }
 .bullets li { margin: 4px 0; padding: 0; }
 .bullets li::before { display: none; }
 .timeline .bullets li { padding: 0; }
+.gallery img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 10px; border: 1px solid var(--border); transition: transform .3s; }
+.gallery img:hover { transform: scale(1.02); }
+.pet .photo img { object-position: center 30%; }
