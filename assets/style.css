@@ -532,3 +532,17 @@ dialog.lightbox::backdrop { background: rgba(0, 0, 0, 0.88); backdrop-filter: bl
 .about-top .portrait { margin: 0; flex: none; }
 .about-top .portrait img { width: 120px; max-width: 120px; border-radius: 16px; }
 @media (max-width: 420px) { .about-top .portrait img { width: 92px; } }
+
+/* Wanted shelf: same slab tiles, franchise tint, orange "Wanted" label */
+.want-tlou { --slab-tint: linear-gradient(160deg, #2b4a3a, #12221a); }
+.want-uncharted { --slab-tint: linear-gradient(160deg, #6b4520, #2a1a0c); }
+:root[data-theme="light"] .want-tlou { --slab-tint: linear-gradient(160deg, #3d6b53, #1f3a2c); }
+:root[data-theme="light"] .want-uncharted { --slab-tint: linear-gradient(160deg, #8a5a2b, #4a2e14); }
+.slab.want .slab-label b { color: #ff9d1c; }
+.slab.want { outline: 1px dashed rgba(255,157,28,.45); outline-offset: -1px; }
+
+/* About: tighter rhythm */
+.tight main { padding-top: 32px; }
+.tight h2 { margin: 36px 0 12px; }
+.tight .prose p { line-height: 1.6; margin: 0 0 12px; }
+.tight .about-top { margin-bottom: 16px; }
