@@ -1,0 +1,73 @@
+// Shared header, theme toggle and tabs/filters.
+(function () {
+  const ICONS = {
+    home: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>',
+    career: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg>',
+    collectibles: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="3" width="13" height="17" rx="2"/><path d="M4 6.5v12A2.5 2.5 0 0 0 6.5 21H15"/><path d="m12.5 8 1 2 2.2.3-1.6 1.5.4 2.2-2-1-2 1 .4-2.2L9.3 10.3l2.2-.3z"/></svg>',
+    pets: '<svg viewBox="0 0 24 24" fill="currentColor"><ellipse cx="6" cy="10" rx="2" ry="2.6"/><ellipse cx="18" cy="10" rx="2" ry="2.6"/><ellipse cx="9.3" cy="5.6" rx="2" ry="2.6"/><ellipse cx="14.7" cy="5.6" rx="2" ry="2.6"/><path d="M12 11c-2.6 0-5.5 3.6-5.5 6.3C6.5 19.4 8 20.5 9.7 20c1-.3 1.6-.5 2.3-.5s1.3.2 2.3.5c1.7.5 3.2-.6 3.2-2.7C17.5 14.6 14.6 11 12 11z"/></svg>',
+  };
+  const PAGES = [
+    ['home', 'Home', 'index.html'],
+    ['career', 'Career', 'career.html'],
+    ['collectibles', 'Collectibles', 'collectibles.html'],
+    ['pets', 'Pets', 'pets.html'],
+  ];
+  const current = document.body.dataset.page;
+
+  const header = document.createElement('header');
+  header.className = 'site-header';
+  header.innerHTML =
+    '<nav class="nav" aria-label="Main">' +
+    PAGES.map(([id, label, href]) =>
+      `<a href="${href}" title="${label}" ${id === current ? 'aria-current="page"' : ''}>${ICONS[id]}<span class="label">${label}</span></a>`
+    ).join('') +
+    '</nav>' +
+    '<button class="theme-toggle" type="button" aria-label="Toggle dark mode">' +
+    '<svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>' +
+    '<svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>' +
+    '</button>';
+  document.body.prepend(header);
+
+  const footer = document.createElement('footer');
+  footer.innerHTML = `Handmade (and vibecoded) by Joe Munns in Hong Kong · ${new Date().getFullYear()} · <a href="https://www.linkedin.com/in/joe-munns/">LinkedIn</a>`;
+  document.body.append(footer);
+
+  // Theme: saved choice wins, else follow the OS.
+  const root = document.documentElement;
+  header.querySelector('.theme-toggle').addEventListener('click', () => {
+    const next = root.dataset.theme === 'light' ? 'dark' : 'light';
+    root.dataset.theme = next;
+    try { localStorage.setItem('theme', next); } catch (e) {}
+  });
+  try {
+    matchMedia('(prefers-color-scheme: light)').addEventListener('change', (e) => {
+      if (!localStorage.getItem('theme')) root.dataset.theme = e.matches ? 'light' : 'dark';
+    });
+  } catch (e) {}
+
+  // Tabs
+  document.querySelectorAll('[role="tablist"]').forEach((list) => {
+    const tabs = list.querySelectorAll('[role="tab"]');
+    tabs.forEach((tab) => tab.addEventListener('click', () => {
+      tabs.forEach((t) => {
+        const on = t === tab;
+        t.setAttribute('aria-selected', on);
+        document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+      });
+    }));
+  });
+
+  // Collectibles filter
+  const filters = document.querySelector('.filters');
+  if (filters) {
+    filters.addEventListener('click', (e) => {
+      const btn = e.target.closest('button');
+      if (!btn) return;
+      filters.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b === btn));
+      const f = btn.dataset.filter;
+      document.querySelectorAll('[data-franchise]').forEach((sec) => {
+        sec.hidden = f !== 'all' && sec.dataset.franchise !== f;
+      });
+    });
+  }
+})();
