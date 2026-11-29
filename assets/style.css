@@ -472,3 +472,7 @@ dialog.lightbox::backdrop { background: rgba(0, 0, 0, 0.88); backdrop-filter: bl
   background: linear-gradient(to bottom, var(--bg) 55%, transparent);
 }
 .site-header { isolation: isolate; }
+
+.portrait img { max-width: 200px; border-radius: 18px; }
+.portrait { margin: 24px 0; }
+.portrait img { height: auto; aspect-ratio: 1; }
