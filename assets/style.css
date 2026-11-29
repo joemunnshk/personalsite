@@ -433,3 +433,7 @@ code.handle { font: 600 14px "JetBrains Mono", monospace; background: var(--acce
 .carousel .item .img { aspect-ratio: 1; }
 .carousel .item .name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 @media (max-width: 520px) { .carousel { grid-auto-columns: 148px; gap: 12px; } }
+
+.age { font-size: 0.9em; background: var(--accent-soft); color: var(--text); padding: 1px 5px; border-radius: 5px; font-variant-numeric: tabular-nums; }
+.ast { color: var(--muted); font-size: 10px; margin-left: 1px; }
+.fineprint { max-width: 600px; margin: 0 auto; padding: 0 16px; font-size: 10px; color: var(--muted); opacity: .7; }

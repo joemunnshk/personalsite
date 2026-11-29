@@ -26,7 +26,7 @@
   <div class="prose">
     <p>I've been around collectibles for more than 15 years: first as a player, then as a trading card reseller, and now as an operator. I care about the story behind a collectible as much as its grade.</p>
     <p>I'm Head of Business Development and Chief of Staff at <a href="https://collectorcrypt.com">Collector Crypt</a>, which I joined as the first employee at $0 revenue. Since then we've built Gacha into the world's largest digital repack product and launched the first Packs API, now with 30+ integrations and $2B+ in packs GMV. Before that I founded 4nationgames, a high-end trading card brokerage, and ArteBoost, a real-world-asset tokenisation product that went down with FTX.</p>
-    <p>I live in Hong Kong with <a href="pets.html">Minton</a>, my chocolate lab, and before that lived in London, where I studied at Bayes Business School. I speak English and a little Mandarin. Outside work I sit on the committee of <a href="https://www.helpforchildren.org/">Help For Children</a>, which funds child protection charities.</p>
+    <p>I'm <span class="age mono" id="age">28.7</span><sup class="ast">*</sup> years old and live in Hong Kong with <a href="pets.html">Minton</a>, my chocolate lab, and before that lived in London, where I studied at Bayes Business School. I speak English and a little Mandarin. Outside work I sit on the committee of <a href="https://www.helpforchildren.org/">Help For Children</a>, which funds child protection charities.</p>
     <p>I collect <a href="collectibles.html">The Last of Us and Uncharted</a>. In 2013 I captained the team that won the only Last of Us tournament Naughty Dog ever sponsored. Lately I've been vibecoding: building things like this site, the <a href="https://joemunnshk.github.io/MarvelHeroRush/">Hero Rush Index</a> and a database of fictional rookie cards by talking to AI.</p>
   </div>
 
@@ -57,6 +57,17 @@
     <p>Plain HTML, CSS and a little JavaScript, hosted on GitHub Pages. The layout is inspired by <a href="https://paulstamatiou.com">Paul Stamatiou's site</a> and the colours are borrowed from Collector Crypt. Type is Inter, Instrument Serif and JetBrains Mono. I built it by vibecoding with Claude.</p>
   </div>
 </main>
+  <p class="fineprint">*birthday not exact</p>
 <script src="assets/site.js"></script>
+<script>
+  // Live age, like Paul's. Only month and year are given, so mid-March 1998 is assumed.
+  (function () {
+    var born = new Date('1998-03-15T00:00:00Z').getTime();
+    var year = 365.2425 * 24 * 3600 * 1000;
+    var el = document.getElementById('age');
+    function tick() { el.textContent = ((Date.now() - born) / year).toFixed(9); }
+    tick(); setInterval(tick, 50);
+  })();
+</script>
 </body>
 </html>
