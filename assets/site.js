@@ -223,9 +223,9 @@
     const contrast = (l, k) => Math.min(255, Math.max(0, (l - 128) * k + 128)) / 255;
     const FILTERS = [
       { id: 'original', name: 'Original', swatch: `url(${img.getAttribute('src')})` },
-      { id: 'crypt', name: "Crypt '98", size: 150, swatch: 'linear-gradient(135deg,#2ef098,#0d4a2f)',
-        px(d, i, x, y) { // Game Boy-style 4 tones in Collector Crypt green, ordered dither
-          const pal = this.pal || (this.pal = ['#03120b', '#0d4a2f', '#17a464', '#2ef098'].map(hex));
+      { id: 'crypt', name: "Crypt '98", size: 150, swatch: 'linear-gradient(135deg,#0a5bd0,#e6d6a8,#ff7c01)',
+        px(d, i, x, y) { // Game Boy-style 4 tones in the Collector Crypt logo colours, ordered dither
+          const pal = this.pal || (this.pal = ['#050b1a', '#0a5bd0', '#f1b862', '#fff3d6'].map(hex));
           const t = contrast(lum(d, i), 1.2) * 3 + (BAYER[(y % 4) * 4 + (x % 4)] / 16 - 0.5);
           return pal[Math.max(0, Math.min(3, Math.round(t)))];
         } },
@@ -285,7 +285,7 @@
     img.complete && img.naturalWidth ? start() : img.addEventListener('load', start);
   });
   // Dog photos: no zoom or full-screen. Double tap any of them for the goodboy egg.
-  document.querySelectorAll('.gallery img, .pet .photo img, .twins img').forEach((im) => {
+  document.querySelectorAll('.gallery img, .pet .photo img, .twins img, .life img').forEach((im) => {
     let last = 0;
     im.addEventListener('click', () => {
       const now = Date.now();
