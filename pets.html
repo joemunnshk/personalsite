@@ -20,17 +20,18 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=202611291935">
+<link rel="stylesheet" href="assets/style.css?v=202611291941">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%232ef098'/><text x='16' y='22' font-family='Arial' font-weight='700' font-size='14' text-anchor='middle' fill='black'>JM</text></svg>">
 </head>
 <body data-page="pets">
-<main>
+<a class="skip" href="#main">Skip to content</a>
+<main id="main">
   <p class="eyebrow">Pets</p>
   <h1>Special &amp; Minton</h1>
   <p class="lede">Two labradors. We adopted Special when he was eleven, and he had almost two good years with us. Minton was born on the very day Special left us.</p>
 
   <article class="pet memorial">
-    <div class="photo"><img src="assets/img/thumbs/special-bandana.jpg" alt="Special, a black labrador, in a blue bandana"></div>
+    <div class="photo"><img src="assets/img/thumbs/special-bandana.jpg" alt="Special, a black labrador, in a blue bandana" width="455" height="640"></div>
     <div>
       <h3>Special <span class="tag warm">In loving memory</span></h3>
       <div class="dates mono">5 Oct 2012 – 6 Jan 2026</div>
@@ -39,7 +40,8 @@
         <dt>Breed</dt><dd>Labrador Retriever</dd>
         <dt>Colour</dt><dd>Black</dd>
         <dt>Adopted</dt><dd>20 March 2024</dd>
-        <dt>With us</dt><dd>Almost two years</dd>
+        <dt>With us</dt><dd>1 year, 9 months, 17 days</dd>
+        <dt>Lived to</dt><dd>13 years, 3 months</dd>
       </dl>
     </div>
   </article>
@@ -50,7 +52,7 @@
   </div>
 
   <article class="pet">
-    <div class="photo"><img src="assets/img/thumbs/minton-sunset.jpg" alt="Minton, a chocolate labrador, on a balcony at sunset"></div>
+    <div class="photo"><img src="assets/img/thumbs/minton-sunset.jpg" alt="Minton, a chocolate labrador, on a balcony at sunset" width="480" height="640"></div>
     <div>
       <h3>Minton <span class="tag">Here now</span></h3>
       <div class="dates mono">Born 6 Jan 2026</div>
@@ -59,6 +61,8 @@
         <dt>Breed</dt><dd>Labrador Retriever</dd>
         <dt>Colour</dt><dd>Chocolate</dd>
         <dt>Adopted</dt><dd>20 March 2026</dd>
+        <dt>Age</dt><dd data-since="2026-01-06">10 months</dd>
+        <dt>Home for</dt><dd data-days="2026-03-20">254 days</dd>
       </dl>
     </div>
   </article>
@@ -68,11 +72,11 @@
     <div class="sameday-head"><h2>Both came home on 20 March</h2><span class="pill">2 years apart</span></div>
     <div class="twins">
       <figure class="twin">
-        <img src="assets/img/thumbs/special-smile.jpg" alt="Special" loading="lazy">
+        <img src="assets/img/thumbs/special-smile.jpg" alt="Special" loading="lazy" width="360" height="640">
         <figcaption><div class="day">20 March</div><span class="yr">2024</span><div class="who">Special comes home</div></figcaption>
       </figure>
       <figure class="twin">
-        <img src="assets/img/thumbs/minton-puppy-car.jpg" alt="Minton as a puppy" loading="lazy">
+        <img src="assets/img/thumbs/minton-puppy-car.jpg" alt="Minton as a puppy" loading="lazy" width="494" height="640">
         <figcaption><div class="day">20 March</div><span class="yr">2026</span><div class="who">Minton comes home</div></figcaption>
       </figure>
     </div>
@@ -81,24 +85,45 @@
 
   <h2>Special, in pictures</h2>
   <div class="gallery">
-    <img src="assets/img/thumbs/special-birthday-cake.jpg" alt="Special in a birthday hat with his own cake" loading="lazy">
-    <img src="assets/img/thumbs/special-birthday-hat.jpg" alt="Special lying on a rug in a birthday hat" loading="lazy">
-    <img src="assets/img/thumbs/special-christmas.jpg" alt="Special in a Christmas tree hat" loading="lazy">
-    <img src="assets/img/thumbs/special-face-mask.jpg" alt="Special wearing a sheet face mask" loading="lazy">
-    <img src="assets/img/thumbs/special-bandana.jpg" alt="Special in a blue bandana" loading="lazy">
-    <img src="assets/img/thumbs/special-smile.jpg" alt="Special smiling with his tongue out" loading="lazy">
+    <img src="assets/img/thumbs/special-birthday-cake.jpg" alt="Special in a birthday hat with his own cake" loading="lazy" width="480" height="640">
+    <img src="assets/img/thumbs/special-birthday-hat.jpg" alt="Special lying on a rug in a birthday hat" loading="lazy" width="480" height="640">
+    <img src="assets/img/thumbs/special-christmas.jpg" alt="Special in a Christmas tree hat" loading="lazy" width="480" height="640">
+    <img src="assets/img/thumbs/special-face-mask.jpg" alt="Special wearing a sheet face mask" loading="lazy" width="480" height="640">
+    <img src="assets/img/thumbs/special-bandana.jpg" alt="Special in a blue bandana" loading="lazy" width="455" height="640">
+    <img src="assets/img/thumbs/special-smile.jpg" alt="Special smiling with his tongue out" loading="lazy" width="360" height="640">
   </div>
 
   <h2>Minton, in pictures</h2>
   <div class="gallery">
-    <img style="object-fit: contain; background: #ece6da" src="assets/img/thumbs/minton-puppy.jpg" alt="Minton as a puppy rolling on his back" loading="lazy">
-    <img src="assets/img/thumbs/minton-puppy-bed.jpg" alt="Minton as a puppy on his bed with a rope toy" loading="lazy">
-    <img src="assets/img/thumbs/minton-puppy-car.jpg" alt="Minton as a puppy, held in someone's arms in a car" loading="lazy">
-    <img style="object-position: center 4%" src="assets/img/thumbs/minton-scissors.jpg" alt="Minton holding a pair of scissors in his mouth" loading="lazy">
-    <img src="assets/img/thumbs/minton-doom.jpg" alt="Minton asleep under a Doctor Doom mask" loading="lazy">
-    <img src="assets/img/thumbs/minton-trail.jpg" alt="Minton sitting on a hiking trail" loading="lazy">
+    <img style="object-fit: contain; background: #ece6da" src="assets/img/thumbs/minton-puppy.jpg" alt="Minton as a puppy rolling on his back" loading="lazy" width="480" height="640">
+    <img src="assets/img/thumbs/minton-puppy-bed.jpg" alt="Minton as a puppy on his bed with a rope toy" loading="lazy" width="480" height="640">
+    <img src="assets/img/thumbs/minton-puppy-car.jpg" alt="Minton as a puppy, held in someone's arms in a car" loading="lazy" width="494" height="640">
+    <img style="object-position: center 4%" src="assets/img/thumbs/minton-scissors.jpg" alt="Minton holding a pair of scissors in his mouth" loading="lazy" width="480" height="640">
+    <img src="assets/img/thumbs/minton-doom.jpg" alt="Minton asleep under a Doctor Doom mask" loading="lazy" width="480" height="640">
+    <img src="assets/img/thumbs/minton-trail.jpg" alt="Minton sitting on a hiking trail" loading="lazy" width="480" height="640">
   </div>
 </main>
-<script src="assets/site.js?v=202611291935"></script>
+<script>
+  // Live counters for Minton (Hong Kong dates).
+  (function () {
+    const hk = (d) => new Date(d + 'T00:00:00+08:00');
+    const now = new Date();
+    document.querySelectorAll('[data-days]').forEach((el) => {
+      const n = Math.floor((now - hk(el.dataset.days)) / 864e5);
+      el.textContent = n.toLocaleString('en-GB') + (n === 1 ? ' day' : ' days');
+    });
+    document.querySelectorAll('[data-since]').forEach((el) => {
+      const b = hk(el.dataset.since);
+      let m = (now.getFullYear() - b.getFullYear()) * 12 + now.getMonth() - b.getMonth();
+      if (now.getDate() < b.getDate()) m--;
+      const y = Math.floor(m / 12), mo = m % 12;
+      const parts = [];
+      if (y) parts.push(y + (y === 1 ? ' year' : ' years'));
+      if (mo || !y) parts.push(mo + (mo === 1 ? ' month' : ' months'));
+      el.textContent = parts.join(', ');
+    });
+  })();
+</script>
+<script src="assets/site.js?v=202611291941"></script>
 </body>
 </html>

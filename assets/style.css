@@ -477,3 +477,48 @@ dialog.lightbox::backdrop { background: rgba(0, 0, 0, 0.88); backdrop-filter: bl
 .portrait { margin: 24px 0; }
 .portrait img { height: auto; aspect-ratio: 1; }
 .cv li.cv-break { margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--border); }
+
+/* ---------- Accessibility ---------- */
+.skip { position: absolute; left: 16px; top: -48px; z-index: 100; background: var(--pop); color: #000; padding: 8px 12px; border-radius: 8px; font-weight: 600; text-decoration: none; transition: top .2s; }
+.skip:focus { top: 12px; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+.pet .photo img { width: 100%; }
+
+/* ---------- Slab-style collectible tiles ---------- */
+.shelf .item .img.slab, :root .shelf .item .img.slab {
+  display: flex; flex-direction: column; align-items: stretch; justify-content: flex-start;
+  padding: 8px; gap: 8px; border-radius: 14px;
+  background: linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.02)), var(--slab-tint, var(--surface));
+}
+.slab-label {
+  display: flex; align-items: center; justify-content: space-between; gap: 6px;
+  background: #0e0e0f; color: var(--pop); border-radius: 7px; padding: 6px 8px;
+  font-size: 11px; line-height: 1; border: 1px solid rgba(255,255,255,.08);
+}
+.slab-label b { font-weight: 600; letter-spacing: .02em; }
+.slab-label i { width: 14px; height: 8px; border-radius: 2px; background: repeating-linear-gradient(90deg, rgba(46,240,152,.8) 0 1px, transparent 1px 3px); }
+.slab-mark {
+  flex: 1; display: grid; place-items: center; text-align: center;
+  border-radius: 8px; padding: 10px;
+  font: 400 22px/1.05 "Instrument Serif", Georgia, serif; color: rgba(255,255,255,.88);
+  background: radial-gradient(120% 90% at 30% 20%, rgba(255,255,255,.14), transparent 60%);
+  border: 1px solid rgba(255,255,255,.08);
+  text-shadow: 0 1px 12px rgba(0,0,0,.35);
+}
+.item .img.slab > svg.ph { display: none; }
+[data-franchise="tlou"] { --slab-tint: linear-gradient(160deg, #2b4a3a, #12221a); }
+[data-franchise="uncharted"] { --slab-tint: linear-gradient(160deg, #6b4520, #2a1a0c); }
+[data-franchise="frc"] { --slab-tint: linear-gradient(160deg, #14523a, #0b1f17); }
+:root[data-theme="light"] [data-franchise="tlou"] { --slab-tint: linear-gradient(160deg, #3d6b53, #1f3a2c); }
+:root[data-theme="light"] [data-franchise="uncharted"] { --slab-tint: linear-gradient(160deg, #8a5a2b, #4a2e14); }
+:root[data-theme="light"] [data-franchise="frc"] { --slab-tint: linear-gradient(160deg, #1d7a54, #0f3a28); }
+.item:hover .img.slab { box-shadow: 0 14px 30px -14px var(--pop); }
+
+/* ---------- Smooth cross-page transitions (Chrome/Safari 18+; ignored elsewhere) ---------- */
+@view-transition { navigation: auto; }
+.site-header { view-transition-name: site-header; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .25s; }
+@media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
+@media (max-width: 520px) { .shelf-head h2 { display: block; } .shelf-head h2 .count { margin-left: 6px; white-space: nowrap; } }

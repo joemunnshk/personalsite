@@ -35,9 +35,16 @@
 
   // Theme: saved choice wins, else follow the OS.
   const root = document.documentElement;
-  header.querySelector('.theme-toggle').addEventListener('click', () => {
+  const toggle = header.querySelector('.theme-toggle');
+  const syncToggle = () => {
+    const light = root.dataset.theme === 'light';
+    toggle.setAttribute('aria-label', light ? 'Switch to dark mode' : 'Switch to light mode');
+  };
+  syncToggle();
+  toggle.addEventListener('click', () => {
     const next = root.dataset.theme === 'light' ? 'dark' : 'light';
     root.dataset.theme = next;
+    syncToggle();
     try { localStorage.setItem('theme', next); } catch (e) {}
   });
   try {
@@ -49,13 +56,23 @@
   // Tabs
   document.querySelectorAll('[role="tablist"]').forEach((list) => {
     const tabs = list.querySelectorAll('[role="tab"]');
-    tabs.forEach((tab) => tab.addEventListener('click', () => {
+    const select = (tab) => {
       tabs.forEach((t) => {
         const on = t === tab;
         t.setAttribute('aria-selected', on);
+        t.tabIndex = on ? 0 : -1;
         document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
       });
-    }));
+    };
+    tabs.forEach((tab, i) => {
+      tab.addEventListener('click', () => select(tab));
+      tab.addEventListener('keydown', (e) => {
+        const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+        if (!d) return;
+        const next = tabs[(i + d + tabs.length) % tabs.length];
+        select(next); next.focus();
+      });
+    });
   });
 
   // Collectibles filter
