@@ -729,3 +729,23 @@ main img, .portrait.big .frame { transition: transform .3s ease; }
 .who-tag.special { background: var(--warm-soft); color: var(--warm); }
 .who-tag.minton { background: var(--accent-soft); color: var(--accent); }
 .life time { display: inline-block; }
+
+/* ---------- One spacing rhythm: 20px between blocks (matches the gap above the Now box) ---------- */
+:root { --gap: 20px; }
+h2, .tight h2 { margin: calc(var(--gap) * 1.6) 0 12px; }
+.tabs { margin: var(--gap) 0 8px; }
+.now { margin: var(--gap) 0 0; }
+.cta { margin-top: var(--gap); }
+.hello + .prose { margin-top: var(--gap); }
+.portrait.big { margin: var(--gap) 0; }
+.stats { margin: var(--gap) 0; }
+.jump { margin: var(--gap) 0 8px; }
+.franchise { margin-top: calc(var(--gap) * 1.6); }
+.shelf { margin-top: calc(var(--gap) * 1.6); }
+.shelf.sub { margin-top: var(--gap); }
+.sameday { margin: calc(var(--gap) * 1.6) 0 8px; }
+.bridge { margin: 8px 0 var(--gap); }
+.pet { margin-bottom: var(--gap); }
+.life li { padding-bottom: var(--gap); }
+.cv li.cv-break { margin-top: 12px; padding-top: 12px; }
+footer { padding-top: var(--gap); }
