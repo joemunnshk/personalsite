@@ -5,7 +5,7 @@
     about: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg>',
     work: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg>',
     collectibles: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="3" width="13" height="17" rx="2"/><path d="M4 6.5v12A2.5 2.5 0 0 0 6.5 21H15"/><path d="m12.5 8 1 2 2.2.3-1.6 1.5.4 2.2-2-1-2 1 .4-2.2L9.3 10.3l2.2-.3z"/></svg>',
-    pets: '<svg viewBox="0 0 24 24" fill="currentColor"><ellipse cx="6" cy="10" rx="2" ry="2.6"/><ellipse cx="18" cy="10" rx="2" ry="2.6"/><ellipse cx="9.3" cy="5.6" rx="2" ry="2.6"/><ellipse cx="14.7" cy="5.6" rx="2" ry="2.6"/><path d="M12 11c-2.6 0-5.5 3.6-5.5 6.3C6.5 19.4 8 20.5 9.7 20c1-.3 1.6-.5 2.3-.5s1.3.2 2.3.5c1.7.5 3.2-.6 3.2-2.7C17.5 14.6 14.6 11 12 11z"/></svg>',
+    pets: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="6" cy="10.5" rx="1.8" ry="2.3"/><ellipse cx="18" cy="10.5" rx="1.8" ry="2.3"/><ellipse cx="9.4" cy="5.8" rx="1.8" ry="2.3"/><ellipse cx="14.6" cy="5.8" rx="1.8" ry="2.3"/><path d="M12 12.2c-2.5 0-5.2 3.4-5.2 5.9 0 1.9 1.4 2.9 3 2.4.9-.3 1.5-.5 2.2-.5s1.3.2 2.2.5c1.6.5 3-.5 3-2.4 0-2.5-2.7-5.9-5.2-5.9z"/></svg>',
   };
   const PAGES = [
     ['home', 'Home', 'index.html'],
