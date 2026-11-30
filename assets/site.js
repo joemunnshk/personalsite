@@ -194,6 +194,62 @@
     };
     addEventListener('scroll', mark, { passive: true }); mark();
   }
+  // Collectible tiles open a detail view (a bigger slab plus the item's details).
+  (function () {
+    const tiles = [...document.querySelectorAll('main .item')];
+    if (!tiles.length || !window.HTMLDialogElement) return;
+    const dlg = document.createElement('dialog');
+    dlg.className = 'detail';
+    dlg.setAttribute('aria-labelledby', 'detail-title');
+    document.body.append(dlg);
+    const close = () => dlg.close();
+    dlg.addEventListener('click', (e) => { if (e.target === dlg) close(); });
+    const open = (it) => {
+      const slab = it.querySelector('.img');
+      const grade = it.querySelector('.slab-label b')?.textContent.trim() || '';
+      const cat = it.querySelector('.cat')?.textContent.trim() || '';
+      const name = it.querySelector('.name')?.textContent.trim() || '';
+      const section = it.closest('[data-franchise]');
+      const wanted = it.matches('.want-tlou, .want-uncharted');
+      const franchise = wanted ? (it.classList.contains('want-tlou') ? 'The Last of Us' : 'Uncharted')
+        : section?.querySelector('.franchise-head h2')?.textContent.trim() || '';
+      const kind = it.closest('.shelf.sub')?.querySelector('.shelf-head h3')?.firstChild?.textContent.trim() || '';
+      const rows = [
+        ['Collection', franchise],
+        [wanted ? 'Status' : 'Grade', wanted ? 'Wanted' : grade],
+        ['Type', kind ? `${kind.replace(/s$/, '')} · ${cat}` : cat],
+      ].filter(([, v]) => v);
+      const big = slab.cloneNode(true);
+      big.classList.add('detail-slab');
+      big.style.setProperty('--slab-tint', getComputedStyle(slab).getPropertyValue('--slab-tint'));
+      big.style.aspectRatio = getComputedStyle(slab).aspectRatio;
+      dlg.innerHTML = '<button class="detail-close" type="button" aria-label="Close">✕</button>';
+      const body = document.createElement('div');
+      body.className = 'detail-body';
+      body.innerHTML = `<h2 id="detail-title"></h2><dl class="detail-rows">${rows.map(() => '<div><dt></dt><dd></dd></div>').join('')}</dl>`;
+      body.querySelector('h2').textContent = name;
+      body.querySelectorAll('.detail-rows > div').forEach((row, i) => {
+        row.querySelector('dt').textContent = rows[i][0];
+        row.querySelector('dd').textContent = rows[i][1];
+      });
+      const cta = it.querySelector('.want-cta');
+      if (cta) body.append(cta.cloneNode(true));
+      // Wrap the copy so the shelf's slab styles apply to it.
+      const shelf = document.createElement('div'); shelf.className = 'shelf detail-shelf';
+      const holder = document.createElement('div'); holder.className = 'item detail-item';
+      holder.append(big); shelf.append(holder);
+      dlg.append(shelf, body);
+      dlg.querySelector('.detail-close').addEventListener('click', close);
+      dlg.showModal();
+    };
+    tiles.forEach((it) => {
+      it.tabIndex = 0;
+      it.setAttribute('role', 'button');
+      it.setAttribute('aria-haspopup', 'dialog');
+      it.addEventListener('click', (e) => { if (!e.target.closest('a')) open(it); });
+      it.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(it); } });
+    });
+  })();
   // Wanted tiles: one-tap message with the item already written in.
   document.querySelectorAll('.item.want-tlou, .item.want-uncharted').forEach((it) => {
     const name = it.querySelector('.name')?.textContent.trim();
