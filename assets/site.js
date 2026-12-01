@@ -1,5 +1,22 @@
 // Shared header, theme toggle and tabs/filters.
 (function () {
+  // A photo that fails to load (patchy connection, mid-deploy) retries itself three times
+  // instead of staying blank until a reload. Same approach as Fictional Rookie Cards.
+  const RETRY_DELAYS = [1000, 3000, 8000];
+  document.addEventListener('error', (e) => {
+    const img = e.target;
+    if (!(img instanceof HTMLImageElement) || !img.src) return;
+    const base = img.src.split('?')[0];
+    if (img.dataset.retryFor !== base) { img.dataset.retryFor = base; img.dataset.tries = '0'; }
+    const tries = Number(img.dataset.tries);
+    if (tries >= RETRY_DELAYS.length) return;
+    img.dataset.tries = String(tries + 1);
+    setTimeout(() => { img.src = `${base}?retry=${tries + 1}`; }, RETRY_DELAYS[tries]);
+  }, true);
+  // Photos that already failed before this script ran get the same treatment.
+  document.querySelectorAll('img').forEach((img) => {
+    if (img.complete && img.src && !img.naturalWidth) img.dispatchEvent(new Event('error'));
+  });
   const ICONS = {
     home: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>',
     about: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg>',
@@ -194,6 +211,23 @@
     };
     addEventListener('scroll', mark, { passive: true }); mark();
   }
+  // Back to top on the long Collectibles page: appears after scrolling, jumps smoothly to the top.
+  if (document.body.dataset.page === 'collectibles') {
+    const top = document.createElement('button');
+    top.type = 'button'; top.className = 'to-top'; top.setAttribute('aria-label', 'Back to top'); top.title = 'Back to top';
+    top.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>';
+    document.body.append(top);
+    const toggle = () => top.classList.toggle('show', scrollY > innerHeight * 1.5);
+    addEventListener('scroll', toggle, { passive: true }); toggle();
+    top.addEventListener('click', () => {
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+      // Some embedded viewers ignore smooth scrolling: if nothing moved, jump.
+      const from = scrollY;
+      setTimeout(() => { if (scrollY === from && from > 0) window.scrollTo(0, 0); }, 400);
+      document.querySelector('main h1')?.focus?.({ preventScroll: true });
+    });
+  }
   // Collectible tiles open a detail view (a bigger slab plus the item's details).
   (function () {
     const tiles = [...document.querySelectorAll('main .item')];
@@ -202,8 +236,24 @@
     dlg.className = 'detail';
     dlg.setAttribute('aria-labelledby', 'detail-title');
     document.body.append(dlg);
-    const close = () => dlg.close();
+    // The tile grows into the big slab and shrinks back on close (View Transitions, where supported).
+    const canMorph = !!document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let source = null;
+    const name = 'detail-slab';
+    const close = () => {
+      if (!dlg.open) return;
+      const big = dlg.querySelector('.detail-slab');
+      if (!canMorph || !source || !big) { dlg.close(); return; }
+      big.style.viewTransitionName = name;
+      const t = document.startViewTransition(() => {
+        big.style.viewTransitionName = '';
+        dlg.close();
+        source.style.viewTransitionName = name;
+      });
+      t.finished.finally(() => { if (source) source.style.viewTransitionName = ''; });
+    };
     dlg.addEventListener('click', (e) => { if (e.target === dlg) close(); });
+    dlg.addEventListener('cancel', (e) => { e.preventDefault(); close(); });
     const open = (it) => {
       const slab = it.querySelector('.img');
       const grade = it.querySelector('.slab-label b')?.textContent.trim() || '';
@@ -240,7 +290,16 @@
       holder.append(big); shelf.append(holder);
       dlg.append(shelf, body);
       dlg.querySelector('.detail-close').addEventListener('click', close);
-      dlg.showModal();
+      source = slab;
+      if (!canMorph) { dlg.classList.add('fade'); dlg.showModal(); return; }
+      dlg.classList.remove('fade');
+      slab.style.viewTransitionName = name;
+      const t = document.startViewTransition(() => {
+        slab.style.viewTransitionName = '';
+        big.style.viewTransitionName = name;
+        dlg.showModal();
+      });
+      t.finished.finally(() => { big.style.viewTransitionName = ''; });
     };
     tiles.forEach((it) => {
       it.tabIndex = 0;
