@@ -3,3 +3,55 @@
 @font-face { font-family: 'Instrument Serif'; font-style: normal; font-weight: 400; font-display: swap; src: url(fonts/instrument-serif.woff2) format('woff2'); }
 @font-face { font-family: 'Instrument Serif'; font-style: italic; font-weight: 400; font-display: swap; src: url(fonts/instrument-serif-italic.woff2) format('woff2'); }
 @font-face { font-family: 'JetBrains Mono'; font-style: normal; font-weight: 400 600; font-display: swap; src: url(fonts/jetbrains-mono.woff2) format('woff2'); }
+
+/* Size-matched stand-ins (same measurements as Fictional Rookie Cards): local Arial / Times New Roman
+   scaled to Inter / Instrument Serif, so nothing moves when the web fonts swap in. */
+@font-face {
+  font-family: 'Inter Fallback';
+  src: local('Arial'), local('ArialMT');
+  font-weight: 100 500;
+  size-adjust: 106.5%;
+  ascent-override: 91.1%;
+  descent-override: 22.5%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Inter Fallback';
+  src: local('Arial Bold'), local('Arial-BoldMT');
+  font-weight: 600 900;
+  /* Matched on the semibold names in the tiles, which is most of the bold
+     text on the site: at the 102% that suits lowercase, four names on the
+     Universe list wrapped to a second line during the swap. */
+  size-adjust: 100.7%;
+  ascent-override: 96.3%;
+  descent-override: 23.8%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Instrument Serif Fallback';
+  src: local('Times New Roman'), local('TimesNewRomanPSMT');
+  font-style: normal;
+  size-adjust: 82.7%;
+  ascent-override: 119.7%;
+  descent-override: 37.5%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Instrument Serif Fallback';
+  src: local('Times New Roman'), local('TimesNewRomanPSMT');
+  font-style: normal;
+  unicode-range: U+0030-0039;
+  size-adjust: 72.8%;
+  ascent-override: 136%;
+  descent-override: 42.6%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Instrument Serif Fallback';
+  src: local('Times New Roman Italic'), local('TimesNewRomanPS-ItalicMT');
+  font-style: italic;
+  size-adjust: 86.3%;
+  ascent-override: 114.7%;
+  descent-override: 35.9%;
+  line-gap-override: 0%;
+}

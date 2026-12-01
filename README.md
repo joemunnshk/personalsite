@@ -10,4 +10,4 @@ Plain HTML/CSS/JS, no build step. Hosted on GitHub Pages at https://joemunnshk.g
 
 Preview locally: `python3 -m http.server 4321` then open http://localhost:4321
 
-Run `./bump.sh` before pushing CSS or JS changes so visitors don't get stale cached files.
+Run `./bump.sh` before every push: it refreshes the cache-busting versions and then runs `scripts/check.mjs`, which fails if a photo still carries EXIF/GPS data, a link or image is missing, or a pet thumbnail has no full-size copy. It also warns about unused images, text that still describes a removed photo, and placeholder wording.
