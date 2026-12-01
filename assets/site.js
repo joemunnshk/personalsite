@@ -239,16 +239,16 @@
     // The tile grows into the big slab and shrinks back on close (View Transitions, where supported).
     const canMorph = !!document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches;
     let source = null;
-    const name = 'detail-slab';
+    const MORPH = 'detail-slab';
     const close = () => {
       if (!dlg.open) return;
       const big = dlg.querySelector('.detail-slab');
       if (!canMorph || !source || !big) { dlg.close(); return; }
-      big.style.viewTransitionName = name;
+      big.style.viewTransitionName = MORPH;
       const t = document.startViewTransition(() => {
         big.style.viewTransitionName = '';
         dlg.close();
-        source.style.viewTransitionName = name;
+        source.style.viewTransitionName = MORPH;
       });
       t.finished.finally(() => { if (source) source.style.viewTransitionName = ''; });
     };
@@ -293,10 +293,10 @@
       source = slab;
       if (!canMorph) { dlg.classList.add('fade'); dlg.showModal(); return; }
       dlg.classList.remove('fade');
-      slab.style.viewTransitionName = name;
+      slab.style.viewTransitionName = MORPH;
       const t = document.startViewTransition(() => {
         slab.style.viewTransitionName = '';
-        big.style.viewTransitionName = name;
+        big.style.viewTransitionName = MORPH;
         dlg.showModal();
       });
       t.finished.finally(() => { big.style.viewTransitionName = ''; });
