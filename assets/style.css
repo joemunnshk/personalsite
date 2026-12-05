@@ -711,3 +711,24 @@ html:has(dialog.detail[open]) { overflow: hidden; }
 .to-top.show { opacity: 1; transform: none; pointer-events: auto; }
 .to-top:active { transform: scale(0.96); }
 @media (min-width: 960px) { .to-top { right: 24px; bottom: 24px; } }
+
+/* ---------- QC fixes, 5 Dec 2026 ---------- */
+/* Light theme: the warm "In loving memory" tag stays orange (the plain .tag rule was overriding it) */
+:root[data-theme="light"] .tag.warm { color: var(--warm); }
+/* Light theme contrast: orange name tags and the shelf placeholder reach 4.5:1 */
+:root[data-theme="light"] .who-tag.special { color: #9a4200; }
+:root[data-theme="light"] .hero-shot { color: var(--text-2); }
+/* "Exploring vibecoding" is now a button that opens the Vibecoding tab */
+button.chip { font: inherit; font-size: inherit; cursor: pointer; }
+button.chip:hover { color: var(--text); border-color: var(--accent); }
+/* Touch screens: roomier footer and list links so neighbouring tap areas don't overlap */
+@media (pointer: coarse) {
+  footer a { display: inline-block; min-width: 44px; padding: 12px 4px; margin: -12px 0; text-align: center; }
+  footer a::after { content: none; }
+  .dash li { padding: 6px 0; }
+  .dash a, .cv .co a { position: relative; }
+  .dash a::after, .cv .co a::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 40px; transform: translateY(-50%); }
+}
+/* Chip dots: blue for work and life, orange for collecting */
+.chip:not(.warm) .dot { background: var(--accent); box-shadow: 0 0 8px var(--accent); }
+:root[data-theme="light"] .chip .dot { box-shadow: none; }

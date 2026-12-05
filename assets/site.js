@@ -71,6 +71,14 @@
     });
   } catch (e) {}
 
+  // Chips that open a tab on the page (e.g. "Exploring vibecoding" opens the Vibecoding tab).
+  document.querySelectorAll('[data-show-tab]').forEach((chip) => chip.addEventListener('click', () => {
+    const tab = document.getElementById(chip.dataset.showTab);
+    if (!tab) return;
+    tab.click();
+    tab.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' });
+    tab.focus({ preventScroll: true });
+  }));
   // Tabs
   document.querySelectorAll('[role="tablist"]').forEach((list) => {
     const tabs = list.querySelectorAll('[role="tab"]');
@@ -207,6 +215,8 @@
     const mark = () => {
       let cur = null;
       secs.forEach((s) => { if (s.getBoundingClientRect().top < innerHeight * 0.35) cur = s; });
+      // The last section can't reach the top of the screen: at the bottom of the page, it is the current one.
+      if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) cur = secs[secs.length - 1];
       links.forEach((a) => a.setAttribute('aria-current', cur && a.getAttribute('href') === '#' + cur.id ? 'true' : 'false'));
     };
     addEventListener('scroll', mark, { passive: true }); mark();
@@ -367,6 +377,14 @@
       b.type = 'button'; b.setAttribute('role', 'radio'); b.setAttribute('aria-label', f.name); b.title = f.name;
       b.style.backgroundImage = f.swatch;
       b.addEventListener('click', () => apply(f));
+      // Arrow keys move between filters, like any radio group.
+      b.addEventListener('keydown', (e) => {
+        const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+        if (!d) return;
+        e.preventDefault();
+        const k = (FILTERS.indexOf(f) + d + FILTERS.length) % FILTERS.length;
+        apply(FILTERS[k]); bar.querySelectorAll('button')[k].focus();
+      });
       bar.append(b); return b;
     });
     bar.append(label);
@@ -381,7 +399,7 @@
     const apply = (f) => {
       current = f;
       if (mini) { fig.title = `Photo filter: ${f.name}. Tap to change`; fig.setAttribute('aria-label', fig.title); }
-      btns.forEach((b, k) => b.setAttribute('aria-checked', FILTERS[k] === f));
+      btns.forEach((b, k) => { b.setAttribute('aria-checked', FILTERS[k] === f); b.tabIndex = FILTERS[k] === f ? 0 : -1; });
       label.textContent = f.name;
       if (!f.px) { canvas.hidden = true; return; }
       const n = f.size || img.naturalWidth;
