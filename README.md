@@ -1,6 +1,6 @@
 # Joe Munns — personal site
 
-Plain HTML/CSS/JS, no build step. Hosted on GitHub Pages at https://joemunnshk.github.io/personalsite/
+Plain HTML/CSS/JS, no build step. Hosted on GitHub Pages at https://joemunns.co.uk/
 
 - `index.html` home · `work.html` career and Packs API contact (`about.html` and `career.html` redirect here) · `collectibles.html` · `pets.html` · `404.html`
 - `assets/style.css` colours (Collector Crypt palette) and layout; dark/light tokens at the top
