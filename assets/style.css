@@ -770,9 +770,14 @@ button.chip:hover { color: var(--text); border-color: var(--accent); }
   .home .home-prose p:last-child { margin-bottom: 0; }
 }
 
-/* The footer lines up with the wider Home column */
+/* Side menu screens: content stays centred, but never slides under the menu (96px) on narrower windows */
 @media (min-width: 960px) {
-  main.home ~ footer { max-width: 960px; }
+  main, footer { --col: 600px; margin-left: max(112px, calc(50% - var(--col) / 2)); margin-right: auto; }
+  main.wide { --col: 880px; }
+  main.home, main.home ~ footer { --col: 960px; max-width: 960px; }
+}
+@media (min-width: 960px) and (max-width: 1140px) {
+  .home .intro { grid-template-columns: minmax(0, 1fr) 330px; column-gap: 36px; }
 }
 /* Filter row stays on one line inside the slab */
 .myslab .filter-bar { left: 11px; right: 11px; bottom: 11px; gap: 8px; flex-wrap: nowrap; }
@@ -806,3 +811,6 @@ button.chip:hover { color: var(--text); border-color: var(--accent); }
 .post-body hr { margin: 36px auto; width: 64px; border: 0; border-top: 1px solid var(--border); }
 .post-end { margin: 36px 0 0; padding-top: 20px; border-top: 1px solid var(--border); font-size: 15px; }
 @media (max-width: 520px) { .post-body { font-size: 17px; } .nav { gap: 0; } }
+/* Phones and the smaller slab: the filter name always fits; on the very smallest it's dropped (each button still has its own label) */
+@media (max-width: 420px), (min-width: 960px) and (max-width: 1140px) { .myslab .filter-bar { gap: 6px; } .myslab .filter-bar button { width: 24px; height: 24px; } }
+@media (max-width: 355px) { .myslab .filter-name { display: none; } }
