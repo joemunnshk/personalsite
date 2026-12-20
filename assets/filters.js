@@ -1,4 +1,4 @@
-// Photo filters ("parallels"), used by the Home portrait and the rookie card maker (card.js).
+// Photo filters for the Home portrait.
 // Each filter maps one pixel: px(data, index, x, y) -> [r, g, b]. `size` = draw at this width, then scale up with hard pixels.
 window.photoFilters = (originalSwatch) => {
   const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
