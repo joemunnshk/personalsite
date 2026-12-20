@@ -738,13 +738,9 @@ button.chip:hover { color: var(--text); border-color: var(--accent); }
 .myslab { position: relative; transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform 400ms cubic-bezier(.2,.8,.2,1); }
 .myslab.lit { transition-duration: 90ms; }
 .myslab { padding: 10px; border-radius: 24px; background: linear-gradient(135deg, #3a3a40, #1d1d20 45%, #2c2c31); box-shadow: 0 0 0 1px rgba(255,255,255,.16), 0 30px 60px -30px rgba(0,0,0,.7); }
-.myslab-label { position: relative; overflow: hidden; display: flex; justify-content: space-between; gap: 12px; margin-bottom: 10px; padding: 10px 14px 13px; border-radius: 14px; background: #0e0e0f; color: #fff; line-height: 1.25; }
+.myslab-label { position: relative; overflow: hidden; margin-bottom: 10px; padding: 10px 14px 13px; border-radius: 14px; background: #0e0e0f; color: #fff; line-height: 1.25; }
 .myslab-label::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--grad); }
 .myslab-label b { display: block; font-size: 16px; font-weight: 600; line-height: 24px; }
-.myslab-label span { display: block; font-size: 12px; color: #b8b8bd; }
-.myslab-label .pop { text-align: right; }
-.myslab-label .pop b { font: 400 28px/24px "Instrument Serif", "Instrument Serif Fallback", Georgia, serif; }
-.myslab-label .pop span { color: var(--cream); }
 .portrait.big .myslab .frame { aspect-ratio: 4 / 5; border-radius: 14px; border: 0; box-shadow: none; }
 .portrait.big .myslab .frame:hover { transform: none; }
 /* Light sliding over the plastic as the slab leans */
