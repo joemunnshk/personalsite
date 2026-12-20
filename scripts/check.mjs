@@ -61,7 +61,7 @@ for (const page of PAGES) {
     used.add(file);
     if (!existsSync(join(ROOT, file))) err(`${page} links to ${url}, which doesn't exist.`);
   }
-  for (const [, asset, v] of html.matchAll(/assets\/(style\.css|site\.js|fonts\.css)\?v=(\d+)/g)) {
+  for (const [, asset, v] of html.matchAll(/assets\/(style\.css|site\.js|filters\.js|card\.js|fonts\.css)\?v=(\d+)/g)) {
     versions.set(asset, (versions.get(asset) || new Set()).add(v));
   }
 }

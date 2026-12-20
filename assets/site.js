@@ -329,7 +329,24 @@
     cta.innerHTML = `Have one? <a href="https://x.com/messages/compose?recipient_id=1618153183179866115&text=${text}">DM on X</a> · <a href="https://ig.me/m/joemunnshk">Instagram</a>`;
     it.append(cta);
   });
-  // Photo filters on the About portrait, drawn on a canvas.
+  // Slabs lean towards the pointer and catch the light. Mouse only, and off for reduced motion.
+  if (matchMedia('(hover: hover) and (pointer: fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.querySelectorAll('[data-tilt]').forEach((el) => {
+      el.addEventListener('pointermove', (e) => {
+        const r = el.parentElement.getBoundingClientRect();
+        const x = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)), y = Math.min(1, Math.max(0, (e.clientY - r.top) / r.height));
+        el.style.setProperty('--ry', ((x - 0.5) * 12).toFixed(2) + 'deg');
+        el.style.setProperty('--rx', ((0.5 - y) * 10).toFixed(2) + 'deg');
+        el.style.setProperty('--mx', (x * 100).toFixed(1) + '%');
+        el.classList.add('lit');
+      });
+      el.addEventListener('pointerleave', () => {
+        el.classList.remove('lit');
+        el.style.setProperty('--rx', '0deg'); el.style.setProperty('--ry', '0deg');
+      });
+    });
+  }
+  // Photo filters on the Home portrait, drawn on a canvas.
   document.querySelectorAll('[data-filters]').forEach((fig) => {
     const frame = fig.querySelector('.frame') || fig, img = frame.querySelector('img');
     const mini = fig.dataset.filters === 'mini'; // avatar: no swatches, tap to cycle
@@ -337,38 +354,7 @@
     canvas.setAttribute('aria-hidden', 'true');
     frame.append(canvas);
     const ctx = canvas.getContext('2d', { willReadFrequently: true });
-    const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
-    const lum = (d, i) => 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
-    const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
-    // Smooth gradient map through a list of stops
-    const ramp = (stops) => { const c = stops.map(hex); return (t) => {
-      const x = Math.min(0.9999, Math.max(0, t)) * (c.length - 1), k = Math.floor(x), f = x - k;
-      return [0, 1, 2].map((j) => c[k][j] + (c[k + 1][j] - c[k][j]) * f);
-    }; };
-    const contrast = (l, k) => Math.min(255, Math.max(0, (l - 128) * k + 128)) / 255;
-    const FILTERS = [
-      { id: 'original', name: 'Original', swatch: `url(${img.getAttribute('src')})` },
-      { id: 'crypt', name: "Crypt '98", size: 150, swatch: 'linear-gradient(135deg,#0a5bd0,#e6d6a8,#ff7c01)',
-        px(d, i, x, y) { // Game Boy-style 4 tones in the Collector Crypt logo colours, ordered dither
-          const pal = this.pal || (this.pal = ['#050b1a', '#0a5bd0', '#f1b862', '#fff3d6'].map(hex));
-          const t = contrast(lum(d, i), 1.2) * 3 + (BAYER[(y % 4) * 4 + (x % 4)] / 16 - 0.5);
-          return pal[Math.max(0, Math.min(3, Math.round(t)))];
-        } },
-      { id: 'prism', name: 'Prism', swatch: 'linear-gradient(135deg,#ff3b3b,#ff9d1c,#ffe14a,#2ef098,#2f7bff,#8a3ffc)',
-        px(d, i) { // Dark Side of the Moon bands: shadows to black, then violet → red
-          const r = this.r || (this.r = ramp(['#000000', '#2a0f52', '#6a2cf5', '#2f7bff', '#2ef098', '#ffe14a', '#ff9d1c', '#ff3b3b']));
-          return r(Math.round(contrast(lum(d, i), 1.15) * 9) / 9);
-        } },
-      { id: 'noir', name: 'Noir', swatch: 'linear-gradient(135deg,#fff,#111)',
-        px(d, i) { const v = Math.pow(contrast(lum(d, i), 1.35), 1.1) * 255; return [v, v, v]; } },
-      { id: 'amber', name: 'Amber', swatch: 'linear-gradient(135deg,#ffe2b3,#ff9d1c,#1a0d00)',
-        px(d, i) { const r = this.r || (this.r = ramp(['#0b0500', '#6b3300', '#ff9d1c', '#fff1d6'])); return r(contrast(lum(d, i), 1.15)); } },
-      { id: 'riso', name: 'Riso', size: 258, swatch: 'radial-gradient(circle,#ff2e88 30%,#0b1f4a 32%)',
-        px(d, i, x, y) { // risograph pink dots on navy
-          const t = contrast(lum(d, i), 1.2) + (BAYER[(y % 4) * 4 + (x % 4)] / 16 - 0.5) * 0.6;
-          return t > 0.5 ? (t > 0.9 ? [255, 236, 244] : [255, 46, 136]) : [11, 31, 74];
-        } },
-    ];
+    const FILTERS = window.photoFilters(`url(${img.getAttribute('src')})`);
     const bar = document.createElement('div');
     bar.className = 'filter-bar'; bar.setAttribute('role', 'radiogroup'); bar.setAttribute('aria-label', 'Photo filter');
     const label = document.createElement('span'); label.className = 'filter-name';
