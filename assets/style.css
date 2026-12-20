@@ -350,7 +350,7 @@ code.handle { font: 600 14px "JetBrains Mono", monospace; background: var(--acce
 .carousel .item .name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 @media (max-width: 520px) { .carousel { grid-auto-columns: 148px; gap: 12px; } }
 
-.age { font-size: 0.9em; background: var(--accent-soft); color: var(--text); padding: 1px 5px; border-radius: 5px; }
+.age { font-size: 0.9em; background: var(--accent-soft); color: var(--text); padding: 1px 5px; border-radius: 5px; display: inline-block; line-height: 1.35; white-space: nowrap; font-variant-numeric: tabular-nums; }
 
 /* ---------- Keyboard focus ---------- */
 :focus-visible { outline: 2px solid var(--pop); outline-offset: 3px; border-radius: 6px; }
@@ -578,9 +578,6 @@ main img, .portrait.big .frame { transition: transform .3s ease; }
 .stats b { display: block; font: 400 34px/1 "Instrument Serif", "Instrument Serif Fallback", serif; color: var(--accent); }
 .stats span { display: block; margin-top: 6px; font-size: 12px; line-height: 1.35; color: var(--muted); }
 @media (max-width: 520px) { .stats { grid-template-columns: repeat(2, 1fr); } }
-.career-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-.cv-btn { font: 600 12px Inter, "Inter Fallback", ui-sans-serif, system-ui, sans-serif; padding: 6px 12px; border: 1px solid var(--border); border-radius: 999px; color: var(--accent); text-decoration: none; }
-.cv-btn:hover { border-color: var(--accent); }
 
 /* Collectibles: sticky jump links */
 .jump { position: sticky; top: 88px; z-index: 40; display: flex; gap: 6px; width: max-content; max-width: 100%; margin: 28px 0 8px; padding: 5px; border-radius: 999px; background: color-mix(in srgb, var(--surface) 88%, transparent); border: 1px solid var(--border); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); box-shadow: 0 6px 20px -10px rgba(0,0,0,.5); overflow-x: auto; }
@@ -589,7 +586,8 @@ main img, .portrait.big .frame { transition: transform .3s ease; }
 .jump a[aria-current="true"] { background: var(--accent); color: #000; }
 #tlou, #uncharted, #wanted { scroll-margin-top: 150px; }
 @media (min-width: 960px) { .jump { top: 16px; } #tlou, #uncharted, #wanted { scroll-margin-top: 80px; } }
-.tick { font: inherit; color: inherit; white-space: nowrap; }
+/* Same-width digits, so a ticking counter never changes size and never moves the words around it */
+.tick { display: inline-block; font: inherit; color: inherit; white-space: nowrap; font-variant-numeric: tabular-nums; }
 
 /* ---------- Collector Crypt brand treatment ----------
    CC is black and white with the logo gradient as the accent, like their Login button. */
@@ -607,7 +605,6 @@ main img, .portrait.big .frame { transition: transform .3s ease; }
 .now { background: linear-gradient(90deg, var(--accent-soft), var(--warm-soft)); }
 .now-tag { color: var(--warm); }
 .tabs button[aria-selected="true"] { border-color: var(--text); }
-.cv-btn:hover { border-color: var(--warm); }
 
 /* Pets: Special's dated timeline */
 .life { list-style: none; margin: 8px 0 0; padding: 0 0 0 22px; position: relative; }
@@ -657,8 +654,8 @@ footer { padding-top: var(--gap); }
 
 /* ---------- Touch targets: at least 44px on touch screens, same visual size (KR-3) ---------- */
 @media (pointer: coarse) {
-  .chip, .jump a, .filter-bar button, .arrows button, .show-all-btn, .cv-btn, .want-cta a, footer a { position: relative; }
-  .chip::after, .jump a::after, .arrows button::after, .show-all-btn::after, .cv-btn::after, .want-cta a::after, footer a::after, .theme-toggle::after {
+  .chip, .jump a, .filter-bar button, .arrows button, .show-all-btn, .want-cta a, footer a { position: relative; }
+  .chip::after, .jump a::after, .arrows button::after, .show-all-btn::after, .want-cta a::after, footer a::after, .theme-toggle::after {
     content: ""; position: absolute; left: 50%; top: 50%; width: max(100%, 44px); height: max(100%, 44px); transform: translate(-50%, -50%);
   }
   .filter-bar { gap: 10px; }
@@ -667,8 +664,8 @@ footer { padding-top: var(--gap); }
 @media (pointer: coarse) and (min-width: 960px) { .theme-toggle { position: relative; } }
 
 /* ---------- Press feedback (KR-10) ---------- */
-.nav a, .theme-toggle, .filter-bar button, .arrows button, .show-all-btn, .cta-btn, .cv-btn, .jump a, .tabs button { transition: transform 120ms ease, background-color 160ms, border-color 160ms, color 160ms, box-shadow 160ms; }
-.nav a:active, .theme-toggle:active, .filter-bar button:active, .arrows button:not(:disabled):active, .show-all-btn:active, .cta-btn:active, .cv-btn:active, .jump a:active, .tabs button:active { transform: scale(0.96); }
+.nav a, .theme-toggle, .filter-bar button, .arrows button, .show-all-btn, .cta-btn, .jump a, .tabs button { transition: transform 120ms ease, background-color 160ms, border-color 160ms, color 160ms, box-shadow 160ms; }
+.nav a:active, .theme-toggle:active, .filter-bar button:active, .arrows button:not(:disabled):active, .show-all-btn:active, .cta-btn:active, .jump a:active, .tabs button:active { transform: scale(0.96); }
 
 /* ---------- No orphans in running text (KR-7) ---------- */
 p, li, dd { text-wrap: pretty; }
