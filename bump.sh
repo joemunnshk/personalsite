@@ -3,7 +3,7 @@
 cd "$(dirname "$0")" || exit 1
 V=$(date +%Y%m%d%H%M)
 for f in *.html; do
-  sed -i '' -E "s#assets/style\.css(\?v=[0-9]+)?\"#assets/style.css?v=$V\"#; s#assets/site\.js(\?v=[0-9]+)?\"#assets/site.js?v=$V\"#; s#assets/filters\.js(\?v=[0-9]+)?\"#assets/filters.js?v=$V\"#; s#assets/card\.js(\?v=[0-9]+)?\"#assets/card.js?v=$V\"#; s#assets/fonts\.css(\?v=[0-9]+)?\"#assets/fonts.css?v=$V\"#" "$f"
+  sed -i '' -E "s#assets/style\.css(\?v=[0-9]+)?\"#assets/style.css?v=$V\"#; s#assets/site\.js(\?v=[0-9]+)?\"#assets/site.js?v=$V\"#; s#assets/filters\.js(\?v=[0-9]+)?\"#assets/filters.js?v=$V\"#; s#assets/fonts\.css(\?v=[0-9]+)?\"#assets/fonts.css?v=$V\"#" "$f"
 done
 echo "bumped to $V"
 # Safety check: fails if a photo still carries location data, a link is broken, etc. Don't push until it passes.
