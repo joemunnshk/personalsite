@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Make your own rookie card · Joe Munns</title>
+<meta name="author" content="Joe Munns">
+<meta name="description" content="Add your name and a photo, pick a parallel, and get your own 1/1 rookie card in a slab. Free, and your photo never leaves your device.">
+<link rel="canonical" href="https://joemunns.co.uk/card.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Joe Munns">
+<meta property="og:title" content="Make your own rookie card · Joe Munns">
+<meta property="og:description" content="Add your name and a photo, pick a parallel, and get your own 1/1 rookie card in a slab. Free, and your photo never leaves your device.">
+<meta property="og:url" content="https://joemunns.co.uk/card.html">
+<meta property="og:image" content="https://joemunns.co.uk/assets/img/og-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@joemunnshk">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f4f3ee" media="(prefers-color-scheme: light)">
+<script>(function(){try{var t=localStorage.getItem('theme');document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}catch(e){document.documentElement.dataset.theme='dark'}})();</script>
+<link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/fonts.css?v=202612201359">
+<link rel="stylesheet" href="assets/style.css?v=202612201359">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+</head>
+<body data-page="card">
+<a class="skip" href="#main">Skip to content</a>
+<main id="main" class="maker">
+  <header class="hello">
+    <h1 class="serif">Make your rookie card</h1>
+    <p id="card-intro">This one's mine. Type your name and it's yours.</p>
+  </header>
+  <div class="maker-grid">
+    <div class="maker-stage"><div class="maker-tilt" data-tilt><canvas id="card" width="1080" height="1350" role="img" aria-label="Joe Munns's rookie card"></canvas></div></div>
+    <form class="maker-form" id="card-form" autocomplete="off" novalidate>
+      <label class="field"><span>Name</span><input id="f-name" type="text" maxlength="24" autocapitalize="words" spellcheck="false" aria-describedby="card-status"></label>
+      <label class="field"><span>Known for</span><input id="f-line" type="text" maxlength="42" placeholder="Never finishing a side quest"></label>
+      <div class="field">
+        <span id="photo-label">Photo</span>
+        <label class="photo-btn"><input id="f-photo" type="file" accept="image/*" aria-labelledby="photo-label photo-text"><b id="photo-text">Choose a photo</b></label>
+        <small>It stays on your device. Nothing is uploaded.</small>
+      </div>
+      <div class="adjust" id="adjust" hidden>
+        <label><span>Zoom</span><input id="f-zoom" type="range" min="1" max="3" step="0.01" value="1"></label>
+        <label><span>Left / right</span><input id="f-x" type="range" min="0" max="1" step="0.01" value="0.5"></label>
+        <label><span>Up / down</span><input id="f-y" type="range" min="0" max="1" step="0.01" value="0.35"></label>
+      </div>
+      <div class="field">
+        <span id="par-label">Parallel</span>
+        <div class="parallels" id="parallels" role="radiogroup" aria-labelledby="par-label"></div>
+      </div>
+      <div class="maker-actions">
+        <button class="cta-btn" type="button" id="b-share" hidden>Share card</button>
+        <button class="cta-btn" type="submit" id="b-save">Save card</button>
+      </div>
+      <p class="maker-status" id="card-status" role="status"></p>
+    </form>
+  </div>
+</main>
+<script src="assets/filters.js?v=202612201359"></script>
+<script src="assets/site.js?v=202612201359"></script>
+<script src="assets/card.js?v=202612201359"></script>
+</body>
+</html>

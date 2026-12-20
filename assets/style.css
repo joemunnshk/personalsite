@@ -732,3 +732,75 @@ button.chip:hover { color: var(--text); border-color: var(--accent); }
 /* Chip dots: blue for work and life, orange for collecting */
 .chip:not(.warm) .dot { background: var(--accent); box-shadow: 0 0 8px var(--accent); }
 :root[data-theme="light"] .chip .dot { box-shadow: none; }
+
+/* ---------- Home: the portrait is a slab (20 Dec 2026) ---------- */
+.portrait.big { perspective: 1100px; }
+.myslab, .maker-tilt { position: relative; transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform 400ms cubic-bezier(.2,.8,.2,1); }
+.myslab.lit, .maker-tilt.lit { transition-duration: 90ms; }
+.myslab { padding: 10px; border-radius: 24px; background: linear-gradient(135deg, #3a3a40, #1d1d20 45%, #2c2c31); box-shadow: 0 0 0 1px rgba(255,255,255,.16), 0 30px 60px -30px rgba(0,0,0,.7); }
+.myslab-label { position: relative; overflow: hidden; display: flex; justify-content: space-between; gap: 12px; margin-bottom: 10px; padding: 10px 14px 13px; border-radius: 14px; background: #0e0e0f; color: #fff; line-height: 1.25; }
+.myslab-label::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--grad); }
+.myslab-label b { display: block; font-size: 16px; font-weight: 600; line-height: 24px; }
+.myslab-label span { display: block; font-size: 12px; color: #b8b8bd; }
+.myslab-label .pop { text-align: right; }
+.myslab-label .pop b { font: 400 28px/24px "Instrument Serif", "Instrument Serif Fallback", Georgia, serif; }
+.myslab-label .pop span { color: var(--cream); }
+.portrait.big .myslab .frame { aspect-ratio: 4 / 5; border-radius: 14px; border: 0; box-shadow: none; }
+.portrait.big .myslab .frame:hover { transform: none; }
+/* Light sliding over the plastic as the slab leans */
+.myslab::after, .maker-tilt::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity 300ms; background: linear-gradient(115deg, transparent 35%, rgba(255,255,255,.2) 48%, rgba(255,255,255,.05) 54%, transparent 64%) var(--mx, 50%) 0 / 260% 100%; }
+.myslab.lit::after, .maker-tilt.lit::after { opacity: 1; }
+.portrait.big figcaption { margin: var(--gap) 0 0; text-align: center; font-size: 14px; }
+.cta-btn { display: inline-block; cursor: pointer; transition: transform 120ms ease, filter 160ms; }
+@media (max-width: 959px) { .portrait.big { max-width: 420px; width: 100%; margin-inline: auto; } }
+@media (min-width: 960px) {
+  main.home { max-width: 960px; }
+  .home .intro { display: grid; grid-template-columns: minmax(0, 1fr) 360px; grid-template-rows: auto auto 1fr; column-gap: 56px; row-gap: var(--gap); align-items: start; }
+  .home .intro .portrait { grid-column: 2; grid-row: 1 / span 3; margin: 8px 0 0; }
+  .home .home-prose p:last-child { margin-bottom: 0; }
+}
+
+/* ---------- Rookie card maker ---------- */
+main.maker { max-width: 600px; }
+.maker-grid { display: grid; gap: 24px; margin-top: var(--gap); }
+.maker-stage { perspective: 1400px; }
+.maker-tilt { border-radius: 20px; overflow: hidden; box-shadow: 0 0 0 1px var(--border), 0 30px 60px -30px rgba(0,0,0,.6); }
+.maker-stage canvas { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; background: #000; }
+.maker-form { display: grid; gap: 20px; align-content: start; min-width: 0; }
+.field { display: grid; gap: 8px; min-width: 0; }
+.field > span { font-size: 14px; font-weight: 600; }
+.field small { font-size: 13px; color: var(--muted); }
+.field input[type="text"] { width: 100%; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font: 400 16px/1.4 Inter, "Inter Fallback", ui-sans-serif, system-ui, sans-serif; }
+.field input[type="text"]::placeholder { color: var(--muted); opacity: 1; }
+.field input[aria-invalid="true"] { border-color: var(--warm); }
+.photo-btn { position: relative; display: block; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); text-align: center; font-size: 15px; cursor: pointer; }
+.photo-btn b { font-weight: 600; }
+.photo-btn:hover { border-color: var(--muted); }
+.photo-btn input { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; cursor: pointer; font-size: 0; }
+.photo-btn:focus-within { outline: 2px solid var(--pop); outline-offset: 3px; }
+.adjust { display: grid; gap: 10px; }
+.adjust[hidden] { display: none; }
+.adjust label { display: grid; grid-template-columns: 92px minmax(0, 1fr); align-items: center; gap: 12px; font-size: 14px; color: var(--text-2); }
+.adjust input { width: 100%; min-height: 28px; margin: 0; accent-color: var(--accent); }
+.parallels { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.parallels button { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 6px 10px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); color: var(--text-2); font: 500 14px/1.2 Inter, "Inter Fallback", ui-sans-serif, system-ui, sans-serif; cursor: pointer; white-space: nowrap; transition: transform 120ms ease, border-color 160ms; }
+.parallels button:active { transform: scale(.96); }
+.parallels button:hover { border-color: var(--muted); }
+.parallels button[aria-checked="true"] { border-color: var(--text); box-shadow: inset 0 0 0 1px var(--text); color: var(--text); }
+.parallels i { flex: none; width: 22px; height: 22px; border-radius: 50%; background-size: cover; background-position: center; }
+.maker-actions { display: flex; gap: 10px; }
+.maker-actions .cta-btn { flex: 1; min-height: 48px; font-size: 16px; }
+.maker-actions .cta-btn[hidden] { display: none; }
+.maker-actions .quiet { background: var(--surface); color: var(--text) !important; border: 1px solid var(--border); }
+.maker-status { margin: -8px 0 0; min-height: 1.6em; font-size: 14px; }
+@media (max-width: 959px) { .maker-stage { width: 100%; max-width: 420px; margin: 0 auto; } }
+@media (min-width: 960px) {
+  main.maker { max-width: 900px; }
+  .maker-grid { grid-template-columns: minmax(0, 1fr) 360px; gap: 48px; }
+  .maker-stage { max-width: 480px; }
+}
+/* The footer lines up with the wider Home and card maker columns */
+@media (min-width: 960px) {
+  main.home ~ footer { max-width: 960px; }
+  main.maker ~ footer { max-width: 900px; }
+}
