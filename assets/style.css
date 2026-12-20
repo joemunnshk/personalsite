@@ -595,8 +595,9 @@ main img, .portrait.big .frame { transition: transform .3s ease; }
    CC is black and white with the logo gradient as the accent, like their Login button. */
 .slab-label { color: var(--cream); }
 :root[data-theme="light"] .slab-label { color: #f1d9a0; }
-.prose a, .dash a { text-decoration: none; background: var(--grad) left bottom / 100% 2px no-repeat; padding-bottom: 1px; }
-.prose a:hover, .dash a:hover { background-size: 100% 100%; color: #000; }
+/* Text links: one plain thin underline, no gradient */
+.prose a, .dash a { text-decoration: underline; text-decoration-color: var(--muted); text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.prose a:hover, .dash a:hover { text-decoration-color: currentColor; }
 .cta { background: linear-gradient(135deg, var(--accent-soft), transparent 55%, var(--warm-soft)); }
 .jump a[aria-current="true"] { background: var(--nav-active); color: var(--nav-active-ink); }
 .stats b { background: var(--grad); background-size: 400% 100%; background-position: 0 0; -webkit-background-clip: text; background-clip: text; color: transparent; }
@@ -605,7 +606,7 @@ main img, .portrait.big .frame { transition: transform .3s ease; }
 .stats li:nth-child(4) b { background-position: 100% 0; }
 .now { background: linear-gradient(90deg, var(--accent-soft), var(--warm-soft)); }
 .now-tag { color: var(--warm); }
-.tabs button[aria-selected="true"] { border-image: var(--grad) 1; }
+.tabs button[aria-selected="true"] { border-color: var(--text); }
 .cv-btn:hover { border-color: var(--warm); }
 
 /* Pets: Special's dated timeline */
