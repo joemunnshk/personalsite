@@ -15,7 +15,7 @@ import { join, dirname, extname, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const PAGES = readdirSync(ROOT).filter((f) => f.endsWith('.html'));
+const PAGES = ['', 'writing/'].flatMap((d) => (existsSync(join(ROOT, d)) ? readdirSync(join(ROOT, d)).filter((f) => f.endsWith('.html')).map((f) => d + f) : []));
 const errors = [], warnings = [];
 const err = (m) => errors.push(m), warn = (m) => warnings.push(m);
 
@@ -57,7 +57,7 @@ for (const page of PAGES) {
   pageText[page] = visible.replace(/<[^>]+>/g, ' ');
   for (const [, url] of visible.matchAll(/(?:src|href)="([^"#?]+)(?:[?#][^"]*)?"/g)) {
     if (/^(https?:|mailto:|data:|\/\/)/.test(url) || url === '') continue;
-    const file = url.replace(/^\/personalsite\//, '');
+    const file = url.replace(/^\//, '');
     used.add(file);
     if (!existsSync(join(ROOT, file))) err(`${page} links to ${url}, which doesn't exist.`);
   }

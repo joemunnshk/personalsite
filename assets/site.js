@@ -18,17 +18,20 @@
     if (img.complete && img.src && !img.naturalWidth) img.dispatchEvent(new Event('error'));
   });
   const ICONS = {
+    writing: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1-4.5L16.5 4a2.1 2.1 0 0 1 3 0l.5.5a2.1 2.1 0 0 1 0 3L8.5 19z"/><path d="m14.5 6 3.5 3.5"/></svg>',
     home: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>',
     about: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg>',
     work: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg>',
     collectibles: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="3" width="13" height="17" rx="2"/><path d="M4 6.5v12A2.5 2.5 0 0 0 6.5 21H15"/><path d="m12.5 8 1 2 2.2.3-1.6 1.5.4 2.2-2-1-2 1 .4-2.2L9.3 10.3l2.2-.3z"/></svg>',
     pets: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="6" cy="10.5" rx="1.8" ry="2.3"/><ellipse cx="18" cy="10.5" rx="1.8" ry="2.3"/><ellipse cx="9.4" cy="5.8" rx="1.8" ry="2.3"/><ellipse cx="14.6" cy="5.8" rx="1.8" ry="2.3"/><path d="M12 12.2c-2.5 0-5.2 3.4-5.2 5.9 0 1.9 1.4 2.9 3 2.4.9-.3 1.5-.5 2.2-.5s1.3.2 2.2.5c1.6.5 3-.5 3-2.4 0-2.5-2.7-5.9-5.2-5.9z"/></svg>',
   };
+  const HAS_WRITING = false; // set by scripts/articles.mjs: the Writing page shows in the menu once it has an article
   const PAGES = [
-    ['home', 'Home', 'index.html'],
-    ['work', 'Work', 'work.html'],
-    ['collectibles', 'Collectibles', 'collectibles.html'],
-    ['pets', 'Pets', 'pets.html'],
+    ['home', 'Home', '/index.html'],
+    ['work', 'Work', '/work.html'],
+    ...(HAS_WRITING || document.body.dataset.page === 'writing' ? [['writing', 'Writing', location.pathname.startsWith('/preview/') ? '/preview/writing.html' : '/writing.html']] : []),
+    ['collectibles', 'Collectibles', '/collectibles.html'],
+    ['pets', 'Pets', '/pets.html'],
   ];
   const current = document.body.dataset.page;
 

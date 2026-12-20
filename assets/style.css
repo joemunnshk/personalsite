@@ -778,3 +778,31 @@ button.chip:hover { color: var(--text); border-color: var(--accent); }
 .myslab .filter-bar { left: 11px; right: 11px; bottom: 11px; gap: 8px; flex-wrap: nowrap; }
 .myslab .filter-bar button { flex: none; width: 27px; height: 27px; }
 .myslab .filter-name { margin-left: 2px; font-size: 13px; white-space: nowrap; }
+
+/* ---------- Writing: article list and article pages (scripts/articles.mjs) ---------- */
+.posts { margin-top: var(--gap); }
+.posts .row { align-items: baseline; }
+.post h1 { margin: 0 0 10px; text-wrap: balance; }
+.post-back { margin: 0 0 14px; font-size: 14px; }
+.post-back a, .post-end a { text-decoration-color: var(--muted); }
+.post-back a::before { content: "\2190"; display: inline-block; margin-right: 6px; }
+.post-meta { margin: 0 0 28px; font-size: 14px; color: var(--muted); }
+.post-body { font-size: 18px; line-height: 1.7; }
+.post-body > * { margin: 0 0 20px; }
+.post-body p, .post-body li { color: var(--text-2); }
+.post-body h2, .post-body h3 { display: block; color: var(--text); text-wrap: balance; }
+.post-body h2 { margin: 40px 0 12px; font: 400 30px/1.2 "Instrument Serif", "Instrument Serif Fallback", Georgia, serif; letter-spacing: 0; }
+.post-body h3 { margin: 28px 0 8px; font-size: 18px; }
+.post-body strong { color: var(--text); font-weight: 600; }
+.post-body a { color: var(--text); text-decoration-color: var(--muted); text-decoration-thickness: 1px; text-underline-offset: 4px; overflow-wrap: anywhere; }
+.post-body a:hover { text-decoration-color: currentColor; }
+.post-body ul, .post-body ol { padding-left: 24px; }
+.post-body li { margin-bottom: 8px; }
+.post-body blockquote { margin-inline: 0; padding-left: 20px; border-left: 2px solid var(--border); }
+.post-body blockquote p { margin: 0; font: italic 400 24px/1.4 "Instrument Serif", "Instrument Serif Fallback", Georgia, serif; color: var(--text); }
+.post-body figure { margin-block: 28px; }
+.post-body figure img { width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--border); }
+.post-body figcaption { margin-top: 8px; font-size: 14px; color: var(--muted); }
+.post-body hr { margin: 36px auto; width: 64px; border: 0; border-top: 1px solid var(--border); }
+.post-end { margin: 36px 0 0; padding-top: 20px; border-top: 1px solid var(--border); font-size: 15px; }
+@media (max-width: 520px) { .post-body { font-size: 17px; } .nav { gap: 0; } }
