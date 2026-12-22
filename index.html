@@ -21,8 +21,8 @@
 <meta name="theme-color" content="#f4f3ee" media="(prefers-color-scheme: light)">
 <script>(function(){try{var t=localStorage.getItem('theme');document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}catch(e){document.documentElement.dataset.theme='dark'}})();</script>
 <link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/fonts.css?v=202612221530">
-<link rel="stylesheet" href="assets/style.css?v=202612221530">
+<link rel="stylesheet" href="assets/fonts.css?v=202612221539">
+<link rel="stylesheet" href="assets/style.css?v=202612221539">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
@@ -45,6 +45,7 @@
   <section class="intro">
     <header class="hello">
       <h1 class="serif">Hello, I'm Joe Munns</h1>
+      <p class="role">I run the business side of Collector Crypt, the world's largest digital repack company.</p>
     </header>
     <figure class="portrait big" data-filters>
       <div class="myslab" data-tilt>
@@ -59,69 +60,44 @@
 
     <div class="prose home-prose">
       <p>I've been in collectibles for over 15 years: first as a player, then as a Yu-Gi-Oh! reseller, now as an operator.</p>
-      <p>I was the first employee at <a href="https://collectorcrypt.com">Collector Crypt</a>, now the world's largest digital repack company and tokenised card marketplace. I'm VP there, running the business side. <a href="work.html">More on my work</a>.</p>
-      <p>I'm <span class="age mono" id="age">28.780549867</span> years old and based in Hong Kong, where I'm learning Mandarin and sit on the board of Help For Children. I collect Uncharted and The Last of Us collectibles and fictional rookie cards, and lately I've been vibecoding tools for collectors.</p>
+      <p>I was the first employee at <a href="https://collectorcrypt.com">Collector Crypt</a> and now I'm VP. <a href="work.html">More on my work</a>.</p>
+      <p>I'm <span class="age mono" id="age">28.780549867</span> years old and based in Hong Kong, where I'm learning Mandarin and sit on the board of Help For Children. I collect Uncharted, The Last of Us and fictional rookie cards, and I won the only officially sponsored The Last of Us tournament.</p>
     </div>
 
-    <div class="oneliner">
-      <a class="chip" href="work.html"><span class="dot"></span>VP at Collector Crypt</a>
-      <a class="chip warm" href="collectibles.html"><span class="dot"></span>Collecting The Last of Us &amp; Uncharted</a>
-      <a class="chip warm" href="https://challonge.com/apocalypseTLOU" title="I won the only officially sponsored The Last of Us tournament, so the collection isn't just for show.">🏆 TLOU tournament winner</a>
-      <a class="chip" href="pets.html"><span class="dot"></span>Dog Dad</a>
-      <button type="button" class="chip pulse" data-show-tab="t-building"><span class="dot"></span>Exploring vibecoding</button>
-    </div>
   </section>
 
   <p class="now"><span class="now-tag mono">Now · Dec 2026</span> Growing the Packs API at Collector Crypt, learning Mandarin, raising Minton and vibecoding tools for collectors.</p>
 
-  <div class="tabs" role="tablist">
-    <button role="tab" id="t-now" aria-selected="true" aria-controls="tab-now">Highlights</button>
-    <button role="tab" id="t-building" aria-selected="false" aria-controls="tab-building" tabindex="-1">Vibecoding</button>
-  </div>
+  <section class="built" id="built">
+    <h2>Things I've built</h2>
+    <ul class="projects">
+      <li><a class="project" href="https://fictionalrookiecards.com/"><img src="assets/img/projects/frc.jpg" alt="" width="800" height="500" loading="lazy"><h3>Fictional Rookie Cards</h3><p>The first card for every character, each one checked by eye.</p></a></li>
+      <li><a class="project" href="https://obamaeats.com/"><img src="assets/img/projects/obama.jpg" alt="" width="800" height="500" loading="lazy"><h3>Obama Eats</h3><p>Every known meal Barack Obama ate as president, and the places you can still eat at.</p></a></li>
+      <li><a class="project" href="https://joemunnshk.github.io/GodEmperorDoom/"><img src="assets/img/projects/ged.jpg" alt="" width="800" height="500" loading="lazy"><h3>God Emperor Doom</h3><p>A gallery of cards, comics, figures and art of the white-robed Doom from Secret Wars.</p></a></li>
+      <li><a class="project" href="https://joemunnshk.github.io/MarvelHeroRush/"><img src="assets/img/projects/hero.jpg" alt="" width="800" height="500" loading="lazy"><h3>Hero Rush Index</h3><p>A database of every Marvel Hero Rush TCG card, promos and event prizes included.</p></a></li>
+      <li><a class="project" href="https://joemunnshk.github.io/CanvasMarketing/"><img src="assets/img/projects/tbc.jpg" alt="" width="800" height="500" loading="lazy"><h3>TBC Index</h3><p>Every Steph Curry To Be Continued card from Canvas Marketing, with parallels and print runs.</p></a></li>
+      <li><a class="project" href="https://plastico.pages.dev/"><img src="assets/img/projects/plastico.jpg" alt="" width="800" height="500" loading="lazy"><h3>Plastico</h3><p>A comic-book surfer who pulls plastic out of the sea and builds something better with it.</p></a></li>
+    </ul>
+    <p class="built-note">All vibecoded: I describe it, AI writes it, I check it. <a href="https://github.com/joemunnshk/personalsite">This website</a> too.</p>
+  </section>
 
-  <section id="tab-now" class="tabpanel" role="tabpanel" aria-labelledby="t-now">
+  <section class="more">
+    <h2>More about me</h2>
     <ul class="rows">
       <li><a class="row" href="work.html">
-        <div><h2>Building at Collector Crypt</h2><p>Packs for any platform: 75+ integrations and $3B+ in packs GMV.</p></div>
+        <div><h3>Building at Collector Crypt</h3><p>Packs for any platform: 75+ integrations and $3B+ in packs GMV.</p></div>
         <span class="meta">Work</span></a></li>
       <li><a class="row" href="collectibles.html">
-        <div><h2>The quest</h2><p>I'm trying to own every Uncharted and The Last of Us card ever made. See what I've found and what's missing.</p></div>
+        <div><h3>The quest</h3><p>I'm trying to own every Uncharted and The Last of Us card ever made. See what I've found and what's missing.</p></div>
         <span class="meta">Collectibles</span></a></li>
       <li><a class="row" href="pets.html">
-        <div><h2>Special &amp; Minton</h2><p>Special, our black lab, and Minton, our chocolate lab.</p></div>
+        <div><h3>Special &amp; Minton</h3><p>Special, our black lab, and Minton, our chocolate lab.</p></div>
         <span class="meta">Pets</span></a></li>
     </ul>
   </section>
-
-  <section id="tab-building" class="tabpanel" role="tabpanel" aria-labelledby="t-building" hidden>
-    <p style="margin-top:16px">Lately I've been building software by describing it to AI and iterating. This site is one of the results. Some of the others:</p>
-    <ul class="rows">
-      <li><a class="row" href="https://fictionalrookiecards.com/">
-        <div><h2>Fictional Rookie Cards</h2><p>The first card for every character, each one checked by eye.</p></div>
-        <span class="meta mono">2026</span></a></li>
-      <li><a class="row" href="https://obamaeats.com/">
-        <div><h2>Obama Eats</h2><p>Every known meal Barack Obama ate as president, and the places you can still eat at.</p></div>
-        <span class="meta mono">2026</span></a></li>
-      <li><a class="row" href="https://joemunnshk.github.io/GodEmperorDoom/">
-        <div><h2>God Emperor Doom</h2><p>A gallery of cards, comics, figures and art of the white-robed Doom from Secret Wars.</p></div>
-        <span class="meta mono">2026</span></a></li>
-      <li><a class="row" href="https://joemunnshk.github.io/MarvelHeroRush/">
-        <div><h2>Hero Rush Index</h2><p>A database of every Marvel Hero Rush TCG card, promos and event prizes included.</p></div>
-        <span class="meta mono">2026</span></a></li>
-      <li><a class="row" href="https://joemunnshk.github.io/CanvasMarketing/">
-        <div><h2>TBC Index</h2><p>Every Steph Curry To Be Continued card from Canvas Marketing, with parallels and print runs.</p></div>
-        <span class="meta mono">2026</span></a></li>
-      <li><a class="row" href="https://plastico.pages.dev/">
-        <div><h2>Plastico</h2><p>A comic-book surfer who pulls plastic out of the sea and builds something better with it.</p></div>
-        <span class="meta mono">2026</span></a></li>
-      <li><a class="row" href="https://github.com/joemunnshk/personalsite">
-        <div><h2>This website</h2><p>Static HTML on GitHub Pages, styled in Collector Crypt colours. The code is on GitHub.</p></div>
-        <span class="meta mono">2026</span></a></li>
-    </ul>
-  </section>
 </main>
-<script src="assets/filters.js?v=202612221530"></script>
-<script src="assets/site.js?v=202612221530"></script>
+<script src="assets/filters.js?v=202612221539"></script>
+<script src="assets/site.js?v=202612221539"></script>
 <script>
   // Live age, like Paul's. Born 11 March 1998.
   (function () {
