@@ -814,3 +814,14 @@ button.chip:hover { color: var(--text); border-color: var(--accent); }
 /* Phones and the smaller slab: the filter name always fits; on the very smallest it's dropped (each button still has its own label) */
 @media (max-width: 420px), (min-width: 960px) and (max-width: 1140px) { .myslab .filter-bar { gap: 6px; } .myslab .filter-bar button { width: 24px; height: 24px; } }
 @media (max-width: 355px) { .myslab .filter-name { display: none; } }
+
+/* ---------- Collectibles: the quest ---------- */
+.quest { list-style: none; margin: var(--gap) 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.quest a { display: block; height: 100%; padding: 16px; border: 1px solid var(--border); border-radius: 14px; background: var(--surface); text-decoration: none; transition: border-color 160ms, transform 120ms ease; }
+.quest a:hover { border-color: var(--muted); }
+.quest a:active { transform: scale(.98); }
+.quest b { display: block; font: 400 40px/1 "Instrument Serif", "Instrument Serif Fallback", Georgia, serif; color: var(--text); }
+.quest .hunt b { color: var(--warm); }
+.quest span { display: block; margin-top: 8px; font-size: 14px; line-height: 1.35; color: var(--muted); }
+.quest-also { margin: calc(var(--gap) * 1.6) 0 0; }
+@media (max-width: 520px) { .quest a { padding: 12px; } .quest b { font-size: 32px; } .quest span { font-size: 13px; } }

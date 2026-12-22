@@ -322,6 +322,9 @@
       it.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(it); } });
     });
   })();
+  // Quest: the "still hunting" number is counted from the Wanted tiles, so it can't go stale.
+  const wantedItems = document.querySelectorAll('#wanted .item').length;
+  if (wantedItems) document.querySelectorAll('[data-wanted-count]').forEach((el) => { el.textContent = wantedItems; });
   // Wanted tiles: one-tap message with the item already written in.
   document.querySelectorAll('.item.want-tlou, .item.want-uncharted').forEach((it) => {
     const name = it.querySelector('.name')?.textContent.trim();
