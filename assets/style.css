@@ -825,3 +825,19 @@ button.chip:hover { color: var(--text); border-color: var(--accent); }
 .quest span { display: block; margin-top: 8px; font-size: 14px; line-height: 1.35; color: var(--muted); }
 .quest-also { margin: calc(var(--gap) * 1.6) 0 0; }
 @media (max-width: 520px) { .quest a { padding: 12px; } .quest b { font-size: 32px; } .quest span { font-size: 13px; } }
+
+/* ---------- Home: project tiles and role line ---------- */
+.built h2, .more h2 { font: 400 30px/1.2 "Instrument Serif", "Instrument Serif Fallback", Georgia, serif; letter-spacing: 0; margin: 40px 0 16px; }
+.more .row h3 { margin: 0 0 2px; }
+.more .row p { margin: 0; font-size: 14px; color: var(--muted); }
+.projects { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 20px; }
+.project { display: block; text-decoration: none; }
+.project img { display: block; width: 100%; height: auto; aspect-ratio: 8 / 5; object-fit: cover; border-radius: 12px; border: 1px solid var(--border); transition: border-color 160ms, transform 160ms ease; }
+.project:hover img { border-color: var(--muted); transform: translateY(-2px); }
+.project h3 { margin: 12px 0 4px; color: var(--text); }
+.project p { margin: 0; font-size: 14px; line-height: 1.45; color: var(--muted); }
+.built-note { margin: 24px 0 0; font-size: 14px; color: var(--muted); }
+.built-note a { color: var(--text-2); }
+.hello .role { margin: 8px 0 0; font-size: 18px; line-height: 1.45; color: var(--text-2); }
+@media (max-width: 700px) { .projects { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 12px; } .project h3 { font-size: 15px; } .project p { font-size: 13px; } }
+@media (prefers-reduced-motion: reduce) { .project img { transition: none; } .project:hover img { transform: none; } }
