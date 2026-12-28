@@ -9,13 +9,12 @@
   --text: #ffffff;
   --text-2: #b8b8bd;
   --muted: #9f9fa8;
-  --accent: #4d8dff;      /* Collector Crypt blue (logo, left) */
+  --accent: #ff6262;
   --accent-ink: #000000;
-  --accent-soft: rgba(77, 141, 255, 0.12);
+  --accent-soft: rgba(255, 98, 98, 0.12);
   --warm: #ff7c01;        /* Collector Crypt orange (logo, right) */
   --warm-soft: rgba(255, 124, 1, 0.12);
   --cream: #e6d6a8;
-  --grad: linear-gradient(90deg, #0a5bd0, #8fbff0 30%, #e6d6a8 50%, #f1b862 65%, #ff7c01 82%, #d01a0e);
   --nav-bg: #1b1b1d;
   --nav-active: #ffffff;
   --nav-active-ink: #000000;
@@ -32,9 +31,9 @@
   --text: #17171a;
   --text-2: #36363b;
   --muted: #6b6b72;
-  --accent: #2057db;        /* readable CC blue for text and links */
+  --accent: #c5232c;
   --accent-ink: #ffffff;
-  --accent-soft: rgba(10, 91, 208, 0.10);
+  --accent-soft: rgba(197, 35, 44, 0.10);
   --warm: #c25400;
   --warm-soft: rgba(255, 124, 1, 0.14);
   --nav-bg: #ffffff;
@@ -520,7 +519,7 @@ main img, .portrait.big .frame { transition: transform .3s ease; }
 .life .pics { display: flex; gap: 8px; }
 .life .pics img { width: 150px; height: auto; aspect-ratio: 3 / 4; object-fit: cover; object-position: center 30%; border-radius: 12px; border: 1px solid var(--border); touch-action: manipulation; }
 @media (max-width: 520px) { .life .pics img { width: calc(50% - 4px); } }
-/* Joined timeline: Special in orange, Minton in blue, meeting on 6 Jan 2026 */
+/* Joined timeline: Special in orange, Minton in red, meeting on 6 Jan 2026 */
 .life::before { background: linear-gradient(180deg, var(--warm) 0%, var(--cream) 46%, var(--accent) 54%, var(--accent) 100%); }
 .life li.special::before { border-color: var(--warm); }
 .life li.minton::before { border-color: var(--accent); }
@@ -628,7 +627,7 @@ button.chip:hover { color: var(--text); border-color: var(--accent); }
   .dash a, .cv .co a { position: relative; }
   .dash a::after, .cv .co a::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 40px; transform: translateY(-50%); }
 }
-/* Chip dots: blue for work and life, orange for collecting */
+/* Chip dots: red for work and life, orange for collecting */
 .chip:not(.warm) .dot { background: var(--accent); box-shadow: 0 0 8px var(--accent); }
 :root[data-theme="light"] .chip .dot { box-shadow: none; }
 
@@ -650,7 +649,7 @@ button.chip:hover { color: var(--text); border-color: var(--accent); }
 }
 .myslab::before { content: ""; position: absolute; inset: 7px 7px 11px; border-radius: 12px; border: 1px solid var(--rim); box-shadow: 0 0 0 1px var(--edge-low); pointer-events: none; }
 .myslab-label { position: relative; overflow: hidden; display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 62px; margin-bottom: 14px; padding: 10px 14px 13px; border-radius: 6px; background: #0e0e0f; color: #fff; box-shadow: 0 0 0 1px var(--recess), 0 1px 0 1px var(--rim); }
-.myslab-label::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--grad); }
+.myslab-label::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: #fff; }
 .myslab-label b { font-size: 18px; font-weight: 600; line-height: 24px; }
 .myslab-label i { flex: none; width: 76px; height: 26px; background: repeating-linear-gradient(90deg, var(--cream) 0 1px, transparent 1px 3px, var(--cream) 3px 5px, transparent 5px 6px, var(--cream) 6px 7px, transparent 7px 11px); opacity: .85; }
 .myslab-well { padding: 9px; border-radius: 12px; background: linear-gradient(160deg, rgba(0,0,0,.5), rgba(0,0,0,.22)); box-shadow: inset 0 3px 8px var(--recess), inset 0 0 0 1px var(--recess), 0 1px 0 var(--rim); }
@@ -755,7 +754,6 @@ main.home { padding-top: 0; }
 .home .portrait.big { margin: 0; transform: rotate(5deg); }
 .home .myslab { padding: 14px 14px 18px; border-radius: 15px; }
 .home .myslab-label { min-height: 44px; margin-bottom: 10px; padding: 8px 12px; --cream: #fff; }
-.home .myslab-label::after { background: #fff; }
 .home .myslab-well { padding: 6px; }
 .home .filter-bar { justify-content: space-between; gap: 0; }
 .home .filter-name { display: none; }
