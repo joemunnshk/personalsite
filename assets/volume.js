@@ -17,7 +17,7 @@
     const remaining = Math.max(0, 1 - (performance.now() - started) / 1500);
     shown = live ? data.total + data.rate * elapsed + correction * remaining ** 3 : data.total;
     counter.textContent = usd.format(Math.floor(shown));
-    const label = live ? 'Projected at +' + usd.format(data.rate * 1000) + '/s · 7-day pace' : 'Reported total';
+    const label = live ? 'Counting at the 7-day average · +' + usd.format(data.rate * 1000) + '/s' : 'Reported total';
     if (pace.textContent !== label) pace.textContent = label;
     if (live) timer = setTimeout(render, remaining && correction ? 40 : 200);
   }
@@ -40,7 +40,7 @@
       started = performance.now();
       data = { end, total, rate };
       const date = new Date(end - day).toLocaleDateString('en-GB', { timeZone: 'UTC', day: 'numeric', month: 'short', year: 'numeric' });
-      source.textContent = 'Blockworks · ' + usd.format(total) + ' through ' + date;
+      source.textContent = usd.format(total) + ' through ' + date;
       render();
     } catch {
       // Keep the last valid reading or the static milestone if offline.
