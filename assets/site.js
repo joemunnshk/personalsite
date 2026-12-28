@@ -36,11 +36,13 @@
   const current = document.body.dataset.page;
 
   const header = document.createElement('header');
-  header.className = 'site-header';
+  const home = current === 'home';
+  header.className = home ? 'home-header' : 'site-header';
   header.innerHTML =
-    '<nav class="nav" aria-label="Main">' +
-    PAGES.map(([id, label, href]) =>
-      `<a href="${href}" title="${label}" ${id === current ? 'aria-current="page"' : ''}>${ICONS[id]}<span class="label">${label}</span></a>`
+    (home ? '<a class="brand" href="/index.html" aria-label="Joe Munns home" aria-current="page">JM<span>.</span></a>' : '') +
+    `<nav class="${home ? 'home-nav' : 'nav'}" aria-label="Main">` +
+    PAGES.filter(([id]) => !home || id !== 'home').map(([id, label, href]) =>
+      `<a href="${href}" title="${label}" ${id === current ? 'aria-current="page"' : ''}>${home ? "" : ICONS[id]}<span class="label">${label}</span></a>`
     ).join('') +
     '</nav>' +
     '<button class="theme-toggle" type="button" aria-label="Toggle dark mode">' +
