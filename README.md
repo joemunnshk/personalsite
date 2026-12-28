@@ -13,3 +13,9 @@ Articles: `articles/NAME.md` becomes `/writing/NAME.html` (format at the top of 
 Preview locally: `python3 -m http.server 4321` then open http://localhost:4321
 
 Run `./bump.sh` before every push: it refreshes the cache-busting versions and then runs `scripts/check.mjs`, which fails if a photo still carries EXIF/GPS data, a link or image is missing, or a pet thumbnail has no full-size copy. It also warns about unused images, text that still describes a removed photo, and placeholder wording.
+
+### Collector Crypt volume
+
+The Work page projects from the latest reported daily total using seven complete days of change. It treats a chart date as ending at midnight UTC. After 48 hours without a newer observation it shows the dated total alone. Reduced-motion visitors always see the reported value.
+
+The daily T3 browser task opens [Blockworks](https://app.blockworks.com/projects/collector-crypt/analytics/collector-crypt-overview) at 3000 × 1000, centres **Collector Crypt: Volume Overview**, and selects **Cumulative**, **Daily**, and **All**. It evaluates `scripts/read-volume.js` in that tab to read the visible tooltip totals. Pipe the resulting JSON object to `node scripts/update-volume.mjs` to validate and update `assets/volume.json`. The totals run from oldest to newest, inclusive of buybacks. Data-only updates need no asset version bump. Check with `node scripts/check.mjs` and commit only the JSON if it changed.
