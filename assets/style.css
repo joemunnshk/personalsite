@@ -295,7 +295,6 @@ code.handle { font: 600 14px "JetBrains Mono", monospace; background: var(--acce
 .portrait img { max-width: 200px; border-radius: 18px; }
 .portrait { margin: 24px 0; }
 .portrait img { height: auto; aspect-ratio: 1; }
-.cv li.cv-break { margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--border); }
 
 /* ---------- Accessibility ---------- */
 .skip { position: absolute; left: 16px; top: -48px; z-index: 100; background: var(--pop); color: #000; padding: 8px 12px; border-radius: 8px; font-weight: 600; text-decoration: none; transition: top .2s; }
@@ -355,6 +354,7 @@ code.handle { font: 600 14px "JetBrains Mono", monospace; background: var(--acce
 /* About: tighter rhythm */
 
 .tight h2 { margin: 36px 0 12px; }
+.tight main > .prose { max-width: none; text-wrap: balance; }
 .tight .prose p { line-height: 1.6; margin: 0 0 12px; }
 
 /* Photo inside a slab tile */
@@ -535,7 +535,6 @@ h2, .tight h2 { margin: calc(var(--gap) * 1.6) 0 12px; }
 .bridge { margin: 8px 0 var(--gap); }
 .pet { margin-bottom: var(--gap); }
 .life li { padding-bottom: var(--gap); }
-.cv li.cv-break { margin-top: 12px; padding-top: 12px; }
 footer { padding-top: var(--gap); }
 
 /* ---------- Touch targets: at least 44px on touch screens, same visual size (KR-3) ---------- */
@@ -802,14 +801,14 @@ main > h2, .franchise-head, #wanted, .sameday, .pet {
 .work-label { font: 550 14px "JetBrains Mono", monospace; letter-spacing: .07em; text-transform: uppercase; color: var(--text-2); }
 .work-story .work-label::before { content: ""; display: inline-block; width: 11px; height: 11px; border-radius: 50%; background: var(--red); margin-right: 10px; }
 .work-story h1 { margin: 16px 0 18px; font-size: clamp(38px, 6.6vw, 80px); letter-spacing: -.069em; }
-.work-story p { font-size: 23px; max-width: 690px; letter-spacing: -.024em; line-height: 1.4; margin-bottom: 36px; }
+.work-story p { font-size: 23px; text-wrap: balance; letter-spacing: -.024em; line-height: 1.4; margin-bottom: 36px; }
 .work-chapter { display: grid; grid-template-columns: 32% 1fr; align-items: start; gap: 3%; border-top: 1px solid var(--border); padding: 25px 0; }
 .work-chapter h2 { font-size: 30px; margin: 5px 0 0; letter-spacing: -.046em; line-height: 1.2; }
-.work-chapter p { margin: 0; font-size: 18px; line-height: 1.55; max-width: 62ch; }
+.work-chapter p { margin: 0; font-size: 18px; line-height: 1.55; text-wrap: balance; }
 .stats { list-style: none; display: grid; grid-template-columns: 1fr 1fr; padding: 0; margin: 0 0 24px; }
 .stats li { display: flex; align-items: center; gap: 18px; }
 .stats b { display: block; font: 650 44px/1 Inter, sans-serif; letter-spacing: -.055em; }
-.stats span { display: block; max-width: 170px; font-size: 15px; line-height: 1.35; color: var(--text-2); }
+.stats span { display: block; text-wrap: balance; font-size: 15px; line-height: 1.35; color: var(--text-2); }
 .work-invite { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; font-size: 17px; }
 .work-invite a { font-weight: 600; text-decoration: underline 3px var(--red); text-underline-offset: 6px; }
 .work-invite a:hover { text-decoration-color: currentColor; }
@@ -838,7 +837,6 @@ main > h2, .franchise-head, #wanted, .sameday, .pet {
 .shelf.sub .shelf-head h3 { font-size: 20px; color: var(--text); letter-spacing: -.03em; }
 #wanted h2 { flex-wrap: wrap; }
 .cv li { padding-block: 14px; border-bottom: 1px solid var(--border); }
-.cv li.cv-break { border-top: 0; }
 .cv .co { flex-basis: 35%; white-space: normal; }
 .pet, .pet.memorial, .bridge { background: none; border-radius: 0; border-inline: none; border-bottom: none; padding-inline: 0; }
 .pet { grid-template-columns: minmax(220px, 30%) 1fr; gap: 5%; margin-top: 32px; }
