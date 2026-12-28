@@ -1,17 +1,21 @@
-<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><title>Pets share card</title><meta name="robots" content="noindex">
-<!-- Source for assets/img/og-pets.jpg (1200x630). Render it the same way as og.html. -->
+<!doctype html>
+<html lang="en-GB">
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>Special and Minton share card</title>
 <link rel="stylesheet" href="../assets/fonts.css">
 <style>
-html,body{margin:0;background:#000}
-body{position:relative;width:1200px;height:630px;overflow:hidden;color:#fff;font-family:Inter,sans-serif}
-.p{position:absolute;top:0;width:370px;height:630px}.p img{width:100%;height:100%;object-fit:cover}
-#a{left:0}#a img{object-position:50% 25%}#b{right:0}#b img{object-position:40% 40%}
-.t{position:absolute;left:370px;width:460px;top:0;height:630px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
-h1{margin:0;font:400 76px/1.05 "Instrument Serif",serif}
-i{display:block;margin-top:26px;font:italic 400 42px/1 "Instrument Serif",serif;color:#e6d6a8}
-.n{margin-top:40px;font-size:25px;color:#c8c8c3}.u{margin-top:12px;font-size:22px;color:#8f8f96}
-</style></head><body>
-<div class="p" id="a"><img src="../assets/img/special-smile.jpg" alt=""></div>
-<div class="t"><h1>One left,<br>one arrived.</h1><i>6 January 2026</i><div class="n">Special &amp; Minton</div><div class="u">joemunns.co.uk</div></div>
-<div class="p" id="b"><img src="../assets/img/minton-puppy-bed.jpg" alt=""></div>
+  body { margin: 0; background: #151413; color: #faf7f2; width: 1200px; height: 630px;
+    display: grid; grid-template-columns: 360px 1fr 360px; align-items: center; text-align: center; font-family: Inter, sans-serif; }
+  img { width: 100%; height: 630px; object-fit: cover; object-position: 50% 25%; }
+  img:last-child { object-position: 40% 40%; }
+  header, footer { font: 500 21px 'JetBrains Mono', monospace; }
+  h1 { margin: 52px 0 20px; font-size: 76px; line-height: 1.02; letter-spacing: -.065em; }
+  h1::after { content: "."; color: #a51920; }
+  p { font-size: 30px; letter-spacing: -.035em; color: #c8c2bc; margin: 0 0 56px; }
+</style>
+<body>
+<img src="../assets/img/special-smile.jpg" alt="Special">
+<main><header>6 JANUARY 2026</header><h1>One left,<br>one arrived</h1><p>Special &amp; Minton</p><footer>joemunns.co.uk</footer></main>
+<img src="../assets/img/minton-puppy-bed.jpg" alt="Minton">
 </body></html>

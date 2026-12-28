@@ -95,20 +95,20 @@ const head = ({ title, desc, path, image, article }) => `<!doctype html>
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:url" content="${SITE}${path}">
-<meta property="og:image" content="${SITE}/${(image || 'assets/img/og.jpg').replace(/^\//, '')}">${article ? `
+<meta property="og:image" content="${SITE}/${(image || 'assets/img/og.jpg?v=20261228-red').replace(/^\//, '')}">${article ? `
 <meta property="article:published_time" content="${article.date}">` : ''}
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@joemunnshk">
-<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#151413" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#fafaf8" media="(prefers-color-scheme: light)">
 <script>(function(){try{var t=localStorage.getItem('theme');document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}catch(e){document.documentElement.dataset.theme='dark'}})();</script>
 <link rel="preload" href="/assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts.css?v=${version}">
 <link rel="stylesheet" href="/assets/style.css?v=${version}">
-<link rel="icon" href="/favicon.ico" sizes="any">
-<link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
-<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
-<link rel="manifest" href="/site.webmanifest">${article ? `
+<link rel="icon" href="/favicon.ico?v=20261228-red" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png?v=20261228-red">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png?v=20261228-red">
+<link rel="manifest" href="/site.webmanifest?v=20261228-red">${article ? `
 <script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'Article', headline: article.title, description: article.summary, datePublished: article.date, dateModified: article.updated || article.date, url: SITE + path, author: { '@type': 'Person', '@id': SITE + '/#joe', name: 'Joe Munns', url: SITE + '/' } }).replace(/</g, '\\u003c')}</script>` : ''}
 </head>
 <body data-page="writing">

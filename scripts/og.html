@@ -1,20 +1,42 @@
-<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><title>Share card</title><meta name="robots" content="noindex">
-<!-- Source for assets/img/og.jpg (1200x630). From the repo root:
-"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless --allow-file-access-from-files --hide-scrollbars --window-size=1200,630 --virtual-time-budget=3000 --screenshot=/tmp/og.png "file://$PWD/scripts/og.html"
-sips -s format jpeg -s formatOptions 88 /tmp/og.png --out assets/img/og.jpg && node scripts/strip-exif.mjs assets/img/og.jpg -->
+<!doctype html>
+<html lang="en-GB">
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>Joe Munns share cards</title>
 <link rel="stylesheet" href="../assets/fonts.css">
 <style>
-html,body{margin:0;background:#000}
-body{position:relative;width:1200px;height:630px;overflow:hidden;color:#fff;font-family:Inter,sans-serif}
-.t{position:absolute;left:84px;top:150px;width:560px}
-h1{margin:0;font:400 120px/1.1 "Instrument Serif",serif}
-p{margin:14px 0 0;font:italic 400 40px/1.2 "Instrument Serif",serif;color:#c8c8c3}
-p.vp{color:#ff7c01}
-.bar{height:8px;width:520px;margin:44px 0 24px;background:linear-gradient(90deg,#0a5bd0 0 16.66%,#8fbff0 0 33.33%,#e6d6a8 0 50%,#f1b862 0 66.66%,#ff7c01 0 83.33%,#d01a0e 0)}
-.u{font-size:26px;font-weight:500;color:#a0a09a}
-.ph{position:absolute;right:70px;top:95px;width:440px;height:440px;border-radius:36px;overflow:hidden}
-.ph img{width:100%;height:100%;object-fit:cover;transform:scale(1.04)}
-</style></head><body>
-<div class="t"><h1>Joe Munns</h1><p>Collectibles operator in Hong Kong</p><p class="vp">VP at Collector Crypt</p><div class="bar"></div><div class="u">joemunns.co.uk</div></div>
-<div class="ph"><img src="../assets/img/joe.jpg" alt=""></div>
+  * { box-sizing: border-box; }
+  body { margin: 0; width: 1200px; height: 630px; background: #151413; color: #faf7f2;
+    font: 500 36px/1.3 Inter, sans-serif; display: flex; align-items: center; padding: 0 80px; gap: 50px; }
+  main { flex: 1; }
+  header, footer { font: 500 22px 'JetBrains Mono', monospace; letter-spacing: .04em; }
+  header::before { content: ""; display: inline-block; width: 17px; height: 17px; background: #a51920; border-radius: 50%; margin-right: 16px; }
+  h1 { font-size: 112px; letter-spacing: -.08em; margin: 32px 0 22px; line-height: 1; }
+  h1::after { content: "."; color: #a51920; }
+  p { color: #c8c2bc; letter-spacing: -.035em; margin: 0; text-wrap: balance; }
+  footer { margin-top: 60px; }
+  figure { margin: 0 12px 0 0; width: 370px; padding: 18px; border: 2px solid #766f69; border-radius: 20px;
+    background: linear-gradient(135deg,#77736e,#302f2d 48%,#514f4c); transform: rotate(5deg); box-shadow: 0 18px 32px #0008; }
+  figcaption { background: #111; font-size: 22px; padding: 12px 14px; border-radius: 6px; border-bottom: 3px solid white; margin-bottom: 14px; }
+  figcaption::after { content: ""; float: right; width: 86px; height: 26px; background: repeating-linear-gradient(90deg,#fff 0 2px,transparent 2px 6px,#fff 6px 9px,transparent 9px 11px); }
+  img { display: block; width: 100%; aspect-ratio: 4/5; object-fit: cover; border-radius: 8px; }
+</style>
+<body>
+<main>
+  <header>HONG KONG</header>
+  <h1>Joe Munns</h1>
+  <p>I collect trading cards and build tools for collectors.</p>
+  <footer>joemunns.co.uk</footer>
+</main>
+<figure><figcaption>Joe Munns</figcaption><img src="../assets/img/joe.jpg" alt=""></figure>
+<script>
+  const pages = {
+    work: ['WORK', 'Joe Munns', 'VP at Collector Crypt in Hong Kong'],
+    collectibles: ['COLLECTIBLES', 'The quest', 'Finding every Uncharted and The Last of Us card ever made.']
+  };
+  const page = new URLSearchParams(location.search).get('page');
+  if (Object.hasOwn(pages, page)) {
+    ['header', 'h1', 'p'].forEach((tag, i) => document.querySelector(tag).textContent = pages[page][i]);
+  }
+</script>
 </body></html>
