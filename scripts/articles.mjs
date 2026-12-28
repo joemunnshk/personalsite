@@ -100,7 +100,7 @@ const head = ({ title, desc, path, image, article }) => `<!doctype html>
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@joemunnshk">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
-<meta name="theme-color" content="#f4f3ee" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#fafaf8" media="(prefers-color-scheme: light)">
 <script>(function(){try{var t=localStorage.getItem('theme');document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}catch(e){document.documentElement.dataset.theme='dark'}})();</script>
 <link rel="preload" href="/assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts.css?v=${version}">
