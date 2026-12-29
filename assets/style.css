@@ -872,3 +872,20 @@ main > h2, .franchise-head, #wanted, .sameday, .pet {
   .jump a { font-size: 12px; }
   .quest b { font-size: 28px; }
 }
+
+/* Project stories */
+.build, .colophon { border-top: 1px solid var(--border); padding-block: clamp(28px, 4vw, 52px); }
+.build:first-of-type, .colophon { border-top: 2px solid var(--text); }
+.build a { display: grid; grid-template-columns: 50% 1fr; align-items: center; gap: 5%; text-decoration: none; }
+.build img { width: 100%; height: auto; border-radius: 6px; border: 1px solid var(--border); }
+.build h2, .colophon h2 { margin: 10px 0 16px; font-size: clamp(28px, 3.2vw, 38px); line-height: 1.12; letter-spacing: -.05em; }
+.build p, .colophon p { max-width: 62ch; text-wrap: pretty; }
+.build strong, .colophon a, .built-note a { color: var(--text); font-weight: 600; text-decoration: underline 2px var(--red); text-underline-offset: 5px; }
+.build a:hover strong, .colophon a:hover, .built-note a:hover { text-decoration-color: currentColor; }
+@media (max-width: 800px) {
+  .build a { grid-template-columns: 1fr; gap: 20px; }
+}
+@media (max-width: 480px) {
+  .site-header { row-gap: 0; padding-top: 4px; }
+  .site-nav { order: 1; width: 100%; gap: 8px; justify-content: space-between; flex-wrap: wrap; }
+}

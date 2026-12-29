@@ -11,7 +11,7 @@ async function render(browser) {
     return route.fulfill({ path: path.join(__dirname, '..', url.pathname) });
   });
   const save = (name, bytes) => writeFileSync(path.join(__dirname, '..', name), bytes);
-  for (const name of ['', 'work', 'collectibles', 'pets']) {
+  for (const name of ['', 'work', 'collectibles', 'vibe-coding', 'pets']) {
     const template = name === 'pets' ? 'og-pets.html' : 'og.html?page=' + name;
     await page.goto('http://site.test/scripts/' + template);
     await page.evaluate(() => document.fonts.ready);

@@ -22,6 +22,7 @@
     ['work', 'Work', '/work.html'],
     ...(HAS_WRITING || document.body.dataset.page === 'writing' ? [['writing', 'Writing', location.pathname.startsWith('/preview/') ? '/preview/writing.html' : '/writing.html']] : []),
     ['collectibles', 'Collectibles', '/collectibles.html'],
+    ['vibe-coding', 'Vibe coding', '/vibe-coding.html'],
     ['pets', 'Pets', '/pets.html'],
   ];
   const current = document.body.dataset.page;
