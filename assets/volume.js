@@ -1,8 +1,6 @@
 // Project from the end of the last completed UTC day, never from page load.
 (() => {
   const counter = document.querySelector('#volume');
-  const pace = document.querySelector('#volume-pace');
-  const source = document.querySelector('#volume-source');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const usd = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
   const day = 86400000;
@@ -17,8 +15,8 @@
     const remaining = Math.max(0, 1 - (performance.now() - started) / 1500);
     shown = live ? data.total + data.rate * elapsed + correction * remaining ** 3 : data.total;
     counter.textContent = usd.format(Math.floor(shown));
-    const label = live ? 'Counting at the 7-day average · +' + usd.format(data.rate * 1000) + '/s' : 'Reported total';
-    if (pace.textContent !== label) pace.textContent = label;
+    const title = live ? 'Based on the previous seven days of volume' : 'Reported total';
+    if (counter.title !== title) counter.title = title;
     if (live) timer = setTimeout(render, remaining && correction ? 40 : 200);
   }
 
@@ -39,8 +37,6 @@
       correction = data ? shown - (total + rate * (Date.now() - end)) : 0;
       started = performance.now();
       data = { end, total, rate };
-      const date = new Date(end - day).toLocaleDateString('en-GB', { timeZone: 'UTC', day: 'numeric', month: 'short', year: 'numeric' });
-      source.textContent = usd.format(total) + ' through ' + date;
       render();
     } catch {
       // Keep the last valid reading or the static milestone if offline.

@@ -811,10 +811,7 @@ main > h2, .franchise-head, #wanted, .sameday, .pet {
 .stats span { display: block; text-wrap: balance; font-size: 15px; line-height: 1.35; color: var(--text-2); }
 .stats .volume { display: block; }
 #volume { font-variant-numeric: tabular-nums; font-size: clamp(28px, 5vw, 48px); }
-.volume span { margin: 6px 0; }
-.volume small, .volume a { display: block; font-size: 13px; line-height: 1.6; color: var(--text-2); }
-.volume small:empty { display: none; }
-.volume a { width: fit-content; text-decoration-color: var(--red); }
+.volume span { margin-top: 6px; }
 .work-invite { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; font-size: 17px; }
 .work-invite a { font-weight: 600; text-decoration: underline 3px var(--red); text-underline-offset: 6px; }
 .work-invite a:hover { text-decoration-color: currentColor; }
