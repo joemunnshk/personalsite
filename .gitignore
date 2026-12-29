@@ -2,3 +2,7 @@ drafts/
 preview/
 plans/
 .DS_Store
+
+# Keep personal CV files out of the published site.
+/cv.html
+/assets/joe-munns-cv.pdf
