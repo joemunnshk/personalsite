@@ -237,6 +237,8 @@ footer a { color: var(--muted); }
   display: grid; place-items: center; overflow: hidden;
 }
 .logo img { width: 100%; height: 100%; object-fit: contain; }
+/* Centre the crowns within the uneven white margins of the 92px source. */
+.logo.coutts img { transform: translate(7.6%, -4.35%); }
 .logo.pad img { width: 72%; height: 72%; }
 
 /* ---------- About (Paul-style) ---------- */
